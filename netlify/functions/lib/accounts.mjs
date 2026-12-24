@@ -111,9 +111,16 @@ export function makeHandler(repo) {
         }
         return respond(body.op==='signup'?201:200,publicAccount(row,session,body.op==='signup'),cookie(url,session.token));
       }
-      if(body.op!=='save'&&body.op!=='logout') return respond(400,{error:'operation'});
+      if(body.op!=='save'&&body.op!=='logout'&&body.op!=='leaderboard') return respond(400,{error:'operation'});
       const sessionHash=readCookie(req,url);
       if(!sessionHash||!TAG.test(body.session||'')) return respond(401,{error:'session'});
+      if(body.op==='leaderboard'){
+        const periods=['daily','weekly','monthly'];
+        if(!periods.includes(body.period)||!safeInt(body.page,0,400000)) return respond(400,{error:'period'});
+        const board=await repo.leaderboard(sessionHash,body.session,body.period,body.page);
+        if(!board)return respond(401,{error:'session'});
+        return respond(200,board);
+      }
       if(body.op==='logout'){
         await repo.endSession(sessionHash,body.session);
         // Do not clear another tab's newer session cookie on an old session logout.
@@ -122,7 +129,8 @@ export function makeHandler(repo) {
       if(!safeInt(body.revision,0,2147483646)) return respond(400,{error:'revision'});
       const progress=validatedProgress(body.progress);
       if(!progress) return respond(400,{error:'progress'});
-      const row=await repo.save(sessionHash,body.session,body.revision,progress);
+      if(body.scoreMode!==undefined&&!['normal','rebase'].includes(body.scoreMode)) return respond(400,{error:'progress'});
+      const row=await repo.save(sessionHash,body.session,body.revision,progress,body.scoreMode==='rebase');
       if(!row){
         const current=await repo.sessionExists(sessionHash,body.session);
         return respond(current?409:401,{error:current?'conflict':'session'});
