@@ -36,18 +36,30 @@ export function postgresRepo(db){
           FROM prior WHERE a.username_key=prior.username_key AND a.revision=${revision}
           RETURNING a.username_key,a.progress,a.revision,a.saved_at,prior.progress AS old_progress,prior.saved_at AS old_saved_at
         ), delta AS (
-          SELECT username_key,saved_at,
+          SELECT username_key,saved_at,old_saved_at,
             GREATEST(0,(progress->>'earned')::numeric-(old_progress->>'earned')::numeric) AS gain,
             GREATEST(0,EXTRACT(EPOCH FROM (saved_at-old_saved_at))) AS seconds,
             GREATEST(pixel_leaderboard_income(old_progress),pixel_leaderboard_income(progress)) AS rate,
             CASE WHEN COALESCE((progress->>'rewardCooldownUntil')::numeric,0)>COALESCE((old_progress->>'rewardCooldownUntil')::numeric,0)
                  THEN 1 ELSE 0 END AS reward
           FROM saved WHERE NOT ${rebase}::boolean AND old_progress IS NOT NULL AND old_saved_at IS NOT NULL
+        ), allocation AS (
+          -- Split earnings over UTC dates; offline earnings cover at most 4h.
+          SELECT username_key,
+            GREATEST(old_saved_at,saved_at-INTERVAL '4 hours') AT TIME ZONE 'UTC' AS start_at,
+            saved_at AT TIME ZONE 'UTC' AS end_at,
+            LEAST(gain, rate*(2*(seconds+5)+300*(FLOOR(seconds/120)+reward))) AS total
+          FROM delta WHERE gain>0 AND rate>0
+        ), shares AS (
+          SELECT username_key,day_start::date AS score_day,
+            ROUND(CASE WHEN end_at<=start_at THEN total ELSE total*
+              GREATEST(0,EXTRACT(EPOCH FROM (LEAST(end_at,day_start+INTERVAL '1 day')-GREATEST(start_at,day_start))))/
+              EXTRACT(EPOCH FROM (end_at-start_at)) END,6) AS earned
+          FROM allocation CROSS JOIN LATERAL generate_series(
+            date_trunc('day',LEAST(start_at,end_at)),date_trunc('day',end_at),INTERVAL '1 day') AS days(day_start)
         ), credited AS (
           INSERT INTO pixel_leaderboard_daily(username_key,score_day,earned)
-          SELECT username_key,(saved_at AT TIME ZONE 'UTC')::date,
-            ROUND(LEAST(gain, rate*(2*(seconds+5)+300*(FLOOR(seconds/120)+reward))),6)
-          FROM delta WHERE gain>0 AND rate>0
+          SELECT username_key,score_day,earned FROM shares WHERE earned>0
           ON CONFLICT(username_key,score_day) DO UPDATE
           SET earned=pixel_leaderboard_daily.earned+EXCLUDED.earned
           RETURNING username_key
@@ -67,7 +79,12 @@ export function postgresRepo(db){
               WHEN 'weekly' THEN date_trunc('week',NOW() AT TIME ZONE 'UTC')::date
               WHEN 'monthly' THEN date_trunc('month',NOW() AT TIME ZONE 'UTC')::date
               ELSE (NOW() AT TIME ZONE 'UTC')::date
-            END AS start
+            END AS start,
+            CASE ${period}::text
+              WHEN 'weekly' THEN (date_trunc('week',NOW() AT TIME ZONE 'UTC')+INTERVAL '7 days')::date
+              WHEN 'monthly' THEN (date_trunc('month',NOW() AT TIME ZONE 'UTC')+INTERVAL '1 month')::date
+              ELSE ((NOW() AT TIME ZONE 'UTC')::date+1)
+            END AS finish
         ), totals AS (
           SELECT d.username_key,FLOOR(SUM(d.earned)) AS earned
           FROM pixel_leaderboard_daily d CROSS JOIN bounds b
@@ -83,7 +100,8 @@ export function postgresRepo(db){
         SELECT (SELECT COUNT(*)::integer FROM ranked) AS total,
           (SELECT COALESCE(jsonb_agg(jsonb_build_object('rank',rank,'name',name,'earned',earned,'mine',mine) ORDER BY rank),'[]'::jsonb) FROM paged) AS rows,
           (SELECT jsonb_build_object('rank',rank,'name',name,'earned',earned) FROM ranked WHERE username_key=viewer.username_key) AS me,
-          (SELECT start::text FROM bounds) AS "periodStart"
+          (SELECT start::text FROM bounds) AS "periodStart",
+          (SELECT finish::text FROM bounds) AS "periodEnd"
         FROM viewer`;
       return r?{...r,period,page,updatedAt:Date.now()}:null;
     }

@@ -388,7 +388,8 @@ html:not(.account-active) #app{display:none!important}
     <button class="btn" type="button" data-score-period="weekly" aria-pressed="false" data-i18n="scoreWeekly">Weekly</button>
     <button class="btn" type="button" data-score-period="monthly" aria-pressed="false" data-i18n="scoreMonthly">Monthly</button>
   </div>
-  <p class="score-note" data-i18n="scoreNote">Net money earned, including saved rewards. Periods reset at 00:00 UTC; weeks start Monday.</p>
+  <p class="score-note" data-i18n="scoreNote">Net earnings including saved rewards. UTC resets: daily at midnight, weekly on Monday, monthly on the 1st.</p>
+  <p class="score-note" id="scoreResetAt" aria-live="off"></p>
   <div class="score-summary"><span id="scoreMine" aria-live="polite">—</span><button type="button" class="btn" id="refreshScore" data-i18n="scoreRefresh">Refresh</button></div>
   <p id="scoreStatus" role="status" aria-live="polite"></p>
   <div class="score-table-wrap" id="scoreScroll" tabindex="0" data-i18n-aria="scoreTitle" aria-label="Leaderboard">
@@ -435,7 +436,7 @@ const WORDS={
  accountSecure:["Open the published HTTPS website to sign in.", "Откройте опубликованный HTTPS-сайт.", "Giriş için yayınlanmış HTTPS sitesini aç.", "请打开已发布的HTTPS网站登录。"],
  accountSession:["Your session ended or another session is active. Log in again.", "Сессия завершена или открыт другой сеанс. Войдите снова.", "Oturumun sona erdi veya başka bir oturum açık. Tekrar giriş yap.", "会话已结束或其他会话正在使用。请重新登录。"],
  accountConflict:["A newer save exists. Log out and log in again.", "Есть более новое сохранение. Войдите заново.", "Daha yeni bir kayıt var. Çıkış yapıp yeniden giriş yap.", "存在较新存档，请退出后重新登录。"],
- accountAutoNext:["Cloud autosave every 5 min · next {0}", "Автосохранение каждые 5 мин · через {0}", "Buluta otomatik kayıt 5 dk · kalan {0}", "每5分钟自动云保存 · 下次 {0}"],
+ accountAutoNext:["Cloud autosave every 15 sec · next {0}", "Автосохранение каждые 15 сек · через {0}", "Buluta otomatik kayıt 15 sn · kalan {0}", "每15秒自动云保存 · 下次 {0}"],
  accountSaveFailed:["Cloud save failed. Keep this tab open and retry.", "Сохранить не удалось. Не закрывайте вкладку и повторите.", "Bulut kaydı başarısız. Sekmeyi kapatmadan tekrar dene.", "云端保存失败，请勿关闭页面并重试。"],
  accountSaveIdle:["Not yet saved to cloud.", "Ещё не сохранено в облако.", "Henüz buluta kaydedilmedi.", "尚未云端保存。"],
  accountImport:["A previous local save was found in this browser. Import it into your new account?", "В браузере найдено локальное сохранение. Перенести его в новый аккаунт?", "Bu tarayıcıda eski bir oyun kaydı var. Yeni hesabına aktarmak ister misin?", "此浏览器检测到旧存档。是否导入新账号？"],
@@ -503,7 +504,7 @@ const WORDS={
  scoreDaily:["Daily","За день","Günlük","日榜"],
  scoreWeekly:["Weekly","За неделю","Haftalık","周榜"],
  scoreMonthly:["Monthly","За месяц","Aylık","月榜"],
- scoreNote:["Net money earned, including saved rewards. Periods reset at 00:00 UTC; weeks start Monday.","Чистый заработок с учётом сохранённых наград. Периоды начинаются в 00:00 UTC; неделя — в понедельник.","Kaydedilen ödüller dahil net kazanç. Dönemler UTC 00.00'da yenilenir; hafta pazartesi başlar.","累计净收入（含已保存奖励）。UTC 00:00 重置；周榜从周一开始。"],
+ scoreNote:["Net earnings including saved rewards. UTC resets: daily at midnight, weekly on Monday, monthly on the 1st.","Чистый заработок с наградами. Сброс в 00:00 UTC: день — ежедневно, неделя — в понедельник, месяц — 1-го числа.","Kaydedilen ödüller dahil net kazanç. UTC 00.00: günlük her gün, haftalık pazartesi, aylık ayın 1’inde sıfırlanır.","净收入（含已保存奖励）。UTC 00:00 重置：每日、每周一、每月1日。"],
  scoreRefresh:["Refresh","Обновить","Yenile","刷新"],
  scoreRank:["Rank","Место","Sıra","排名"],
  scorePlayer:["Player","Игрок","Oyuncu","玩家"],
@@ -517,6 +518,8 @@ const WORDS={
  scoreError:["Could not load rankings. Try refreshing.","Не удалось загрузить рейтинг. Обновите.","Sıralama yüklenemedi. Yenilemeyi dene.","排行榜载入失败，请刷新。"],
  scoreEmpty:["No players on this page.","На этой странице нет игроков.","Bu sayfada oyuncu yok.","本页暂无玩家。"],
  scoreUpdated:["Updated {0} UTC","Обновлено {0} UTC","Son güncelleme {0} UTC","更新于 {0} UTC"],
+ scoreResetAt:["Next reset: {0} 00:00 UTC","Следующий сброс: {0} 00:00 UTC","Sonraki sıfırlama: {0} 00.00 UTC","下次重置：{0} 00:00 UTC"],
+ scoreSaveWarning:["Save failed; showing last saved scores.","Не удалось сохранить; показаны последние сохранённые очки.","Kayıt başarısız; son kaydedilen skorlar gösteriliyor.","保存失败；显示上次已保存的分数。"],
  settingsSave:["Settings & saves","Настройки и сохранения","Ayarlar ve kayıt","设置与存档"],
  backupInfo:["Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.","Сложный режим: учитываются расходы. Офлайн-доход составляет 30% за максимум 4 часа. Сохранения отделены от обычного режима. Скопируйте или загрузите текст сохранения, чтобы перенести прогресс.","Zor mod: işletme giderleri düşülür; çevrimdışı kazanç %30 ve en fazla 4 saattir. Kayıtlar normal moddan ayrıdır. İlerlemeni taşımak için kayıt metnini kopyala veya yükle.","困难模式：扣除运营成本。离线收益为正常收益的 30%，最多计入 4 小时。存档与普通模式独立。复制或载入存档文本即可转移进度。"],
  saveText:["Game save text","Текст сохранения","Oyun kayıt metni","游戏存档文本"],
@@ -691,7 +694,7 @@ function canUnlock(i){return i>0&&!state.rooms[i].unlocked&&state.rooms[i-1].unl
 function unlockRequirement(i){return i>0?t("requirement",ROOM_NAMES[i-1].name,UNLOCK_LEVEL[i]):""}
 function startingIncome(i){return roomIncome(i,{unlocked:true,level:1,employees:1,computer:0,desk:0,decor:0})}
 function earnedAmount(s,seconds,multiplier=1,boostSeconds=0){const gain=totalIncome(s)*(Math.max(0,seconds)*multiplier+clamp(boostSeconds,0,Math.max(0,seconds)));s.money=Math.min(1e15,s.money+gain);s.earned=Math.min(1e15,s.earned+gain);s.elapsed=Math.min(1e10,s.elapsed+seconds);return gain}
-const AUTOSAVE_MS=5*60*1000;
+const AUTOSAVE_MS=15*1000;
 let scoreRebaseVersion=0,scoreSavedRebaseVersion=0;
 let storageOK=false,offlineGain=0,offlineSeconds=0,account=null,savingPromise=null,saveError=null,nextAutoAt=Infinity,lastServerSave=0;
 let state=freshState(),selected=state.selected,lastTick=Date.now(),lastAuto=Date.now();
@@ -729,7 +732,7 @@ function updateCloudUI(){
 }
 async function saveGame(manual=false,force=false,keepalive=false){
  // Internal game updates do not perform network writes. Explicit actions and the
- // five-minute schedule send a snapshot, and pagehide is a best-effort save.
+ // 15-second foreground schedule sends a snapshot, and pagehide is a best-effort save.
  if(!account||(!manual&&!force))return false;
  if(account.stale){if(manual)toast(t(errorWords[saveError]||"accountSession"),true);return false}
  while(savingPromise){const pending=savingPromise;if(!manual)return pending;await pending;if(!account||account.stale)return false;}
@@ -1296,7 +1299,7 @@ function frame(now){
  if(now-lastUI>=250){settleTime();updateUI();lastUI=now;}
  if(now-lastDraw>=(reduced.matches?1000:mobileMedia.matches?180:115)){drawAll(reduced.matches?0:now/1000,true);lastDraw=now;}
  if(now-lastFloat>=1900){floatIncome();lastFloat=now;}
- if(Date.now()>=nextAutoAt&&!savingPromise)void saveGame(false,true);
+ if(!document.hidden&&Date.now()>=nextAutoAt&&!savingPromise)void saveGame(false,true);
  requestAnimationFrame(frame);
 }
 function openDialog(id){
@@ -1477,7 +1480,7 @@ $("authLanguage").onchange=()=>{const code=$("authLanguage").value;if(LANGS.incl
 $("logoutBtn").onclick=logoutAccount;
 
 // Shared, authenticated leaderboard. The server owns the period and rank.
-let leaderboardPeriod="daily",leaderboardPage=0,leaderboardTotal=0,leaderboardRequest=0;
+let leaderboardPeriod="daily",leaderboardPage=0,leaderboardTotal=0,leaderboardRequest=0,leaderboardBusy=false,leaderboardRefreshAt=0;
 const scoreDialog=$("leaderboardDialog"),scoreButtons=[...scoreDialog.querySelectorAll("[data-score-period]")];
 function updateScorePager(busy=false){
  const pages=Math.max(1,Math.ceil(leaderboardTotal/25));
@@ -1486,7 +1489,8 @@ function updateScorePager(busy=false){
  $("scoreNext").disabled=busy||leaderboardPage+1>=pages;
  $("refreshScore").disabled=busy;
 }
-function renderScores(board){
+function renderScores(board,preserveScroll=false,saveFailed=false){
+ const position=$("scoreScroll").scrollTop;
  const list=$("scoreRows");list.replaceChildren();
  for(const entry of board.rows){
   const row=document.createElement("tr");
@@ -1500,38 +1504,52 @@ function renderScores(board){
  leaderboardTotal=board.total;leaderboardPage=board.page;
  $("scoreMine").textContent=board.me?t("scoreYourRank",board.me.rank,moneyFmt(board.me.earned)):"—";
  const date=new Date(board.updatedAt);
- $("scoreStatus").textContent=board.rows.length?t("scoreUpdated",date.toISOString().slice(11,16)):t("scoreEmpty");
- $("scoreScroll").scrollTop=0;
- updateScorePager();
+ $("scoreResetAt").textContent=board.periodEnd?t("scoreResetAt",board.periodEnd):"";
+ $("scoreStatus").textContent=saveFailed?t("scoreSaveWarning"):board.rows.length?t("scoreUpdated",date.toISOString().slice(11,19)):t("scoreEmpty");
+ $("scoreScroll").scrollTop=preserveScroll?position:0;
 }
-async function loadLeaderboard(period=leaderboardPeriod,page=0,saveFirst=false){
- if(!account)return;
+async function loadLeaderboard(period=leaderboardPeriod,page=0,saveFirst=false,automatic=false){
+ if(!account||!scoreDialog.hasAttribute("open")||(automatic&&leaderboardBusy))return;
  const owner=account,request=++leaderboardRequest;
- leaderboardPeriod=period;leaderboardPage=page;
+ const preserve=period===leaderboardPeriod&&page===leaderboardPage&&$("scoreRows").children.length>0;
+ leaderboardPeriod=period;leaderboardPage=page;leaderboardBusy=true;
  scoreButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.scorePeriod===period)));
- $("scoreStatus").textContent=t("scoreLoading");$("scoreRows").replaceChildren();$("scoreMine").textContent="—";
+ if(!preserve){$("scoreStatus").textContent=t("scoreLoading");$("scoreRows").replaceChildren();$("scoreMine").textContent="—";$("scoreResetAt").textContent="";}
  updateScorePager(true);
+ const current=()=>request===leaderboardRequest&&account===owner&&scoreDialog.hasAttribute("open");
+ let saveFailed=false;
  try{
-  if(saveFirst&&Date.now()-lastServerSave>30000)await saveGame(false,true);
-  if(request!==leaderboardRequest||account!==owner)return;
+  if(saveFirst&&(!automatic||Date.now()-lastServerSave>=AUTOSAVE_MS||savingPromise))saveFailed=!(await saveGame(false,true));
+  if(!current())return;
   const result=await apiCall("leaderboard",{session:owner.session,period,page});
-  if(request!==leaderboardRequest||account!==owner)return;
+  if(!current())return;
   if(page>0&&page>=Math.max(1,Math.ceil(result.total/25))){void loadLeaderboard(period,Math.max(0,Math.ceil(result.total/25)-1));return;}
-  renderScores(result);
+  renderScores(result,preserve,saveFailed||!!saveError);
  }catch(e){
-  if(request!==leaderboardRequest||account!==owner)return;
-  $("scoreStatus").textContent=t(e.code==="session"?"accountSession":"scoreError");updateScorePager();
+  if(!current())return;
+  $("scoreStatus").textContent=t(e.code==="session"?"accountSession":saveFailed?"scoreSaveWarning":"scoreError");
+ }finally{
+  if(current()){leaderboardBusy=false;leaderboardRefreshAt=Date.now();updateScorePager();}
  }
 }
 $("scoreBtn").onclick=()=>{openDialog("leaderboardDialog");void loadLeaderboard("daily",0,true);};
-$("closeScore").onclick=()=>{leaderboardRequest++;closeDialog("leaderboardDialog");};
-scoreDialog.addEventListener("close",()=>{leaderboardRequest++;});
-scoreDialog.addEventListener("cancel",()=>{leaderboardRequest++;});
+function cancelLeaderboard(){leaderboardRequest++;leaderboardBusy=false;leaderboardRefreshAt=0;}
+$("closeScore").onclick=()=>{cancelLeaderboard();closeDialog("leaderboardDialog");};
+scoreDialog.addEventListener("close",cancelLeaderboard);
+scoreDialog.addEventListener("cancel",cancelLeaderboard);
 scoreButtons.forEach(button=>button.onclick=()=>{void loadLeaderboard(button.dataset.scorePeriod,0);});
 $("refreshScore").onclick=()=>{void loadLeaderboard(leaderboardPeriod,leaderboardPage,true);};
 $("scorePrev").onclick=()=>{if(leaderboardPage>0)void loadLeaderboard(leaderboardPeriod,leaderboardPage-1);};
 $("scoreNext").onclick=()=>{if((leaderboardPage+1)*25<leaderboardTotal)void loadLeaderboard(leaderboardPeriod,leaderboardPage+1);};
 
+
+setInterval(()=>{
+ if(account&&!adPaused&&!document.hidden&&scoreDialog.hasAttribute("open")&&!leaderboardBusy&&Date.now()-leaderboardRefreshAt>=AUTOSAVE_MS)
+  void loadLeaderboard(leaderboardPeriod,leaderboardPage,true,true);
+},1000);
+document.addEventListener("visibilitychange",()=>{
+ if(account&&!document.hidden&&scoreDialog.hasAttribute("open")&&!leaderboardBusy)void loadLeaderboard(leaderboardPeriod,leaderboardPage,true,true);
+});
 
 // Device-local preferences, independent of game save. Add authorized audio paths when files are supplied.
 const officeAudioSources={music:"./audio/music.mp3",click:"./audio/click.mp3"};
