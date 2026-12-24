@@ -196,104 +196,15 @@ html:not(.game-ready) .top-actions button,html:not(.game-ready) .mobile-nav butt
 @media(max-width:760px){#rewardsBtn{padding:5px 7px;min-width:32px}#rewardBtnText{display:none}#rewardsBtn .reward-pixel{width:16px;height:16px}#rewardsBtn .boost-short{font-size:10px;max-width:22px;overflow:hidden}#rewardDialog{padding:14px}.reward-card{padding:9px}}
 @media(max-width:360px){.top-actions{gap:3px}#rewardsBtn{padding:4px 5px;min-width:28px}}
 
-/* Account entry screen, using the game's original office art. */
-#accountScreen{position:fixed;inset:0;z-index:50;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 22% 0%,#344b58 0%,#142236 37%,#0d1523 82%);}
-.account-shell{width:min(820px,100%);display:grid;grid-template-columns:1fr 1fr;border:1px solid #53657b;border-radius:12px;overflow:hidden;box-shadow:0 28px 80px #060a13b0;background:#172439;}
-.account-cover{padding:28px;background:linear-gradient(160deg,#283b4c,#182639);display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0;border-right:1px solid #46566a}
-.account-cover h1{font:900 clamp(25px,4vw,37px)/1.05 var(--mono);letter-spacing:-1px;color:#ffe4a5;margin:0}
-.account-cover p{margin:0;color:#a8bacb;font-size:13px;line-height:1.5}
-.account-scene{border:1px solid #75819c;border-radius:7px;overflow:hidden;background:#243449;box-shadow:0 8px 25px #090e1b77;line-height:0}
-.account-scene svg{width:100%;height:auto;display:block;image-rendering:pixelated}
-.account-panel{padding:24px 28px 28px;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.account-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
-.account-top strong{font-size:14px;color:#ffe2a8}
-#authLanguage{font:700 12px var(--sans);color:#e8edf3;border:1px solid #4a5e76;border-radius:5px;padding:8px;background:#25354b;max-width:130px}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0f1b2b;border:1px solid #34475e;border-radius:8px;padding:4px;margin-bottom:18px}
-.auth-tabs .btn{padding:10px 5px;white-space:normal;border-color:transparent;background:transparent;color:#afbed0}
-.auth-tabs .btn[aria-selected="true"]{background:#455b72;color:#fff1cc;border-color:#788da2}
-#authForm{display:grid;gap:8px}
-#authForm label{font-weight:700;color:#d3dfec;font-size:12px;margin-top:5px}
-#authForm input{width:100%;min-height:44px;border:1px solid #47617a;border-radius:6px;background:#101e30;color:#f0f3f7;padding:11px;font:16px var(--sans);outline:none;user-select:text;-webkit-user-select:text}
-#authForm input:focus{border-color:#ffd38b;box-shadow:0 0 0 2px #d6ad6845}
-#authSubmit{min-height:46px;margin-top:9px;font-size:15px;white-space:normal}
-#authStatus{color:#ffd09d;font-size:12px;line-height:1.4;min-height:32px;margin:8px 0 0;overflow-wrap:anywhere}
-.account-note{font-size:11px;line-height:1.5;color:#aab9cc;margin:10px 0 0}
-.account-note a{color:#d8e5f4}
-#bootError{z-index:100}
-#accountInfo{margin:2px 0 10px;padding:10px;background:#121e30;border:1px solid #45566d;border-radius:6px}
-#accountName{color:#ffd38b;overflow-wrap:anywhere;font-weight:750}
-#cloudInfo{color:#aabed0;font-size:11px;line-height:1.4;margin:5px 0 0}
-#logoutBtn{width:100%;margin-top:8px;white-space:normal;min-height:36px}
-html:not(.account-active) #app{display:none!important}
-@media(max-width:650px){
- #accountScreen{padding:14px 12px;align-items:center}
- .account-shell{grid-template-columns:1fr;width:min(390px,100%)}
- .account-cover{padding:15px 20px;gap:8px;border-right:0;border-bottom:1px solid #46566a;flex-direction:row;align-items:center;justify-content:space-between}
- .account-cover h1{font-size:21px;line-height:1.1}
- .account-cover p{display:none}
- .account-scene{flex-shrink:0;width:100px}
- .account-panel{padding:16px 20px 17px}
- .account-top{margin-bottom:12px}
- .auth-tabs{margin-bottom:10px}
- #authStatus{min-height:20px}
-}
-@media(max-height:520px) and (min-width:651px){#accountScreen{place-items:start center;padding:10px}.account-cover,.account-panel{padding:16px}}
-
 .audio-settings{padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:6px;background:#142032;display:grid;gap:9px}.audio-settings h3{margin:0;color:var(--gold);font-size:14px}.audio-control{display:flex;align-items:center;justify-content:space-between;gap:8px}.audio-switch{display:flex;align-items:center;gap:8px;font-size:13px;min-height:24px;cursor:pointer}.audio-settings input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--cyan);flex-shrink:0}.audio-range{width:100%;margin:0;min-height:26px;accent-color:var(--gold)}.audio-settings output{font:12px var(--mono);color:var(--cyan)}.audio-settings p{margin:0;color:var(--muted);font-size:11px}
-
-/* Leaderboard: independent dialog, accessible on desktop and small phones. */
-#scoreBtn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
-#scoreBtn .score-trophy{font-size:17px;line-height:1}
-#leaderboardDialog{max-width:560px;padding:16px;width:calc(100% - 24px);box-sizing:border-box}
-.score-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.score-heading h2{margin:0}.score-heading .btn{min-height:36px;min-width:36px;padding:6px}
-.score-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.score-periods .btn{padding:8px 4px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
-.score-periods .btn[aria-pressed="true"]{background:#655034;border-color:#e2b976;color:#fff1cc}
-#leaderboardDialog .score-note{font-size:11px;margin:8px 0;color:var(--muted);line-height:1.4}
-.score-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #4c6376;border-radius:6px;background:#162c3a;padding:8px 10px;margin:9px 0;color:var(--cyan);font-size:12px;font-weight:700}
-.score-summary .btn{min-height:34px;padding:5px 8px;flex-shrink:0}
-.score-table-wrap{border:1px solid var(--line);border-radius:6px;max-height:min(47vh,400px);overflow:auto;background:#142032}
-.score-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;text-align:left}
-.score-table th{position:sticky;top:0;background:#25354d;padding:8px 7px;color:#d1dced;font-size:11px;z-index:1}
-.score-table td{padding:9px 7px;border-top:1px solid #324158;vertical-align:middle;overflow-wrap:anywhere}
-.score-table th:first-child{width:16%;text-align:center}.score-table th:last-child{width:38%;text-align:right}
-.score-table td:first-child{text-align:center;color:var(--muted);font-family:var(--mono)}
-.score-table td:last-child{text-align:right;color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--mono)}
-.score-table tbody tr:nth-child(odd){background:#1a2639}
-.score-table tr.score-mine{background:#284139!important}.score-table .rank-first td:first-child{color:#ffe098;font-weight:900}.score-table .rank-second td:first-child{color:#d1dae7;font-weight:800}.score-table .rank-third td:first-child{color:#e8a674;font-weight:800}
-.score-you{display:block;color:var(--cyan);font-size:10px;margin-top:2px}
-#scoreStatus{font-size:12px;color:var(--muted);min-height:16px;margin:7px 0}
-.score-pager{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:9px}
-.score-pager .btn{min-height:38px;padding:6px 10px}
-#scorePage{font-size:12px;color:var(--muted);text-align:center}
-@media(max-width:760px){#scoreBtn{min-width:40px;padding:6px}#scoreBtnText{display:none}#leaderboardDialog{padding:12px}.score-table{font-size:12px}.score-table td{padding:8px 5px}.score-table th{padding:7px 5px}.score-table th:first-child{width:16%}.score-table th:last-child{width:39%}}
-@media(max-width:360px){#scoreBtn{min-width:32px;padding:4px}.top-actions #saveBtn{max-width:46px}.score-table{font-size:11px}.score-table td{padding:8px 4px}#leaderboardDialog{padding:10px}}
 
 </style>
 </head>
 <body>
-<section id="accountScreen" aria-labelledby="authTitle">
- <div class="account-shell">
-  <div class="account-cover"><div><h1 id="authTitle">PIXEL OFFICE<br>TYCOON</h1><p data-i18n="accountTagline">Build your office and take your progress with you.</p></div><div class="account-scene"><svg class="account-art" viewBox="0 0 288 168" preserveAspectRatio="xMidYMid meet" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="288" height="168" fill="#354658"/><rect x="0" y="0" width="288" height="103" fill="#5c7883"/><rect x="0" y="0" width="288" height="4" fill="#3d5964"/><rect x="0" y="4" width="288" height="3" fill="#708c97"/><rect x="6" y="8" width="1" height="88" fill="#536f7a"/><rect x="7" y="9" width="1" height="86" fill="#627e89"/><rect x="48" y="8" width="1" height="88" fill="#536f7a"/><rect x="49" y="9" width="1" height="86" fill="#627e89"/><rect x="90" y="8" width="1" height="88" fill="#536f7a"/><rect x="91" y="9" width="1" height="86" fill="#627e89"/><rect x="132" y="8" width="1" height="88" fill="#536f7a"/><rect x="133" y="9" width="1" height="86" fill="#627e89"/><rect x="174" y="8" width="1" height="88" fill="#536f7a"/><rect x="175" y="9" width="1" height="86" fill="#627e89"/><rect x="216" y="8" width="1" height="88" fill="#536f7a"/><rect x="217" y="9" width="1" height="86" fill="#627e89"/><rect x="258" y="8" width="1" height="88" fill="#536f7a"/><rect x="259" y="9" width="1" height="86" fill="#627e89"/><rect x="0" y="87" width="288" height="15" fill="#506c77"/><rect x="0" y="89" width="288" height="2" fill="#6c8893"/><rect x="8" y="94" width="21" height="5" fill="#46626d"/><rect x="9" y="94" width="19" height="1" fill="#66828d"/><rect x="36" y="94" width="21" height="5" fill="#46626d"/><rect x="37" y="94" width="19" height="1" fill="#66828d"/><rect x="64" y="94" width="21" height="5" fill="#46626d"/><rect x="65" y="94" width="19" height="1" fill="#66828d"/><rect x="92" y="94" width="21" height="5" fill="#46626d"/><rect x="93" y="94" width="19" height="1" fill="#66828d"/><rect x="120" y="94" width="21" height="5" fill="#46626d"/><rect x="121" y="94" width="19" height="1" fill="#66828d"/><rect x="148" y="94" width="21" height="5" fill="#46626d"/><rect x="149" y="94" width="19" height="1" fill="#66828d"/><rect x="176" y="94" width="21" height="5" fill="#46626d"/><rect x="177" y="94" width="19" height="1" fill="#66828d"/><rect x="204" y="94" width="21" height="5" fill="#46626d"/><rect x="205" y="94" width="19" height="1" fill="#66828d"/><rect x="232" y="94" width="21" height="5" fill="#46626d"/><rect x="233" y="94" width="19" height="1" fill="#66828d"/><rect x="260" y="94" width="21" height="5" fill="#46626d"/><rect x="261" y="94" width="19" height="1" fill="#66828d"/><rect x="0" y="101" width="288" height="67" fill="#98745f"/><rect x="0" y="103" width="288" height="8" fill="#b68d70"/><rect x="0" y="103" width="288" height="1" fill="#cda487"/><rect x="0" y="111" width="288" height="1" fill="#795c59"/><rect x="-32" y="104" width="1" height="7" fill="#8c655f"/><rect x="-28" y="107" width="11" height="1" fill="#ab8265"/><rect x="-8" y="109" width="14" height="1" fill="#c2997c"/><rect x="21" y="104" width="1" height="7" fill="#8c655f"/><rect x="25" y="107" width="18" height="1" fill="#ab8265"/><rect x="45" y="109" width="12" height="1" fill="#c2997c"/><rect x="74" y="104" width="1" height="7" fill="#8c655f"/><rect x="78" y="107" width="18" height="1" fill="#ab8265"/><rect x="98" y="109" width="8" height="1" fill="#c2997c"/><rect x="127" y="104" width="1" height="7" fill="#8c655f"/><rect x="131" y="107" width="20" height="1" fill="#ab8265"/><rect x="151" y="109" width="7" height="1" fill="#c2997c"/><rect x="180" y="104" width="1" height="7" fill="#8c655f"/><rect x="184" y="107" width="11" height="1" fill="#ab8265"/><rect x="204" y="109" width="8" height="1" fill="#c2997c"/><rect x="233" y="104" width="1" height="7" fill="#8c655f"/><rect x="237" y="107" width="22" height="1" fill="#ab8265"/><rect x="257" y="109" width="11" height="1" fill="#c2997c"/><rect x="286" y="104" width="1" height="7" fill="#8c655f"/><rect x="290" y="107" width="22" height="1" fill="#ab8265"/><rect x="310" y="109" width="10" height="1" fill="#c2997c"/><rect x="0" y="112" width="288" height="8" fill="#a67d65"/><rect x="0" y="112" width="288" height="1" fill="#bd947c"/><rect x="0" y="120" width="288" height="1" fill="#795c59"/><rect x="-10" y="113" width="1" height="7" fill="#8c655f"/><rect x="-6" y="116" width="17" height="1" fill="#9b725a"/><rect x="14" y="118" width="6" height="1" fill="#b28971"/><rect x="43" y="113" width="1" height="7" fill="#8c655f"/><rect x="47" y="116" width="10" height="1" fill="#9b725a"/><rect x="67" y="118" width="12" height="1" fill="#b28971"/><rect x="96" y="113" width="1" height="7" fill="#8c655f"/><rect x="100" y="116" width="8" height="1" fill="#9b725a"/><rect x="120" y="118" width="9" height="1" fill="#b28971"/><rect x="149" y="113" width="1" height="7" fill="#8c655f"/><rect x="153" y="116" width="16" height="1" fill="#9b725a"/><rect x="173" y="118" width="13" height="1" fill="#b28971"/><rect x="202" y="113" width="1" height="7" fill="#8c655f"/><rect x="206" y="116" width="20" height="1" fill="#9b725a"/><rect x="226" y="118" width="8" height="1" fill="#b28971"/><rect x="255" y="113" width="1" height="7" fill="#8c655f"/><rect x="259" y="116" width="14" height="1" fill="#9b725a"/><rect x="279" y="118" width="6" height="1" fill="#b28971"/><rect x="0" y="121" width="288" height="8" fill="#be9676"/><rect x="0" y="121" width="288" height="1" fill="#d5ad8d"/><rect x="0" y="129" width="288" height="1" fill="#795c59"/><rect x="12" y="122" width="1" height="7" fill="#8c655f"/><rect x="16" y="125" width="13" height="1" fill="#b38b6b"/><rect x="36" y="127" width="13" height="1" fill="#caa282"/><rect x="65" y="122" width="1" height="7" fill="#8c655f"/><rect x="69" y="125" width="22" height="1" fill="#b38b6b"/><rect x="89" y="127" width="6" height="1" fill="#caa282"/><rect x="118" y="122" width="1" height="7" fill="#8c655f"/><rect x="122" y="125" width="13" height="1" fill="#b38b6b"/><rect x="142" y="127" width="10" height="1" fill="#caa282"/><rect x="171" y="122" width="1" height="7" fill="#8c655f"/><rect x="175" y="125" width="12" height="1" fill="#b38b6b"/><rect x="195" y="127" width="14" height="1" fill="#caa282"/><rect x="224" y="122" width="1" height="7" fill="#8c655f"/><rect x="228" y="125" width="15" height="1" fill="#b38b6b"/><rect x="248" y="127" width="9" height="1" fill="#caa282"/><rect x="277" y="122" width="1" height="7" fill="#8c655f"/><rect x="281" y="125" width="14" height="1" fill="#b38b6b"/><rect x="301" y="127" width="6" height="1" fill="#caa282"/><rect x="0" y="130" width="288" height="8" fill="#ad856e"/><rect x="0" y="130" width="288" height="1" fill="#c49c85"/><rect x="0" y="138" width="288" height="1" fill="#795c59"/><rect x="-32" y="131" width="1" height="7" fill="#8c655f"/><rect x="-28" y="134" width="8" height="1" fill="#a27a63"/><rect x="-8" y="136" width="13" height="1" fill="#b9917a"/><rect x="21" y="131" width="1" height="7" fill="#8c655f"/><rect x="25" y="134" width="15" height="1" fill="#a27a63"/><rect x="45" y="136" width="13" height="1" fill="#b9917a"/><rect x="74" y="131" width="1" height="7" fill="#8c655f"/><rect x="78" y="134" width="20" height="1" fill="#a27a63"/><rect x="98" y="136" width="14" height="1" fill="#b9917a"/><rect x="127" y="131" width="1" height="7" fill="#8c655f"/><rect x="131" y="134" width="16" height="1" fill="#a27a63"/><rect x="151" y="136" width="7" height="1" fill="#b9917a"/><rect x="180" y="131" width="1" height="7" fill="#8c655f"/><rect x="184" y="134" width="17" height="1" fill="#a27a63"/><rect x="204" y="136" width="14" height="1" fill="#b9917a"/><rect x="233" y="131" width="1" height="7" fill="#8c655f"/><rect x="237" y="134" width="21" height="1" fill="#a27a63"/><rect x="257" y="136" width="13" height="1" fill="#b9917a"/><rect x="286" y="131" width="1" height="7" fill="#8c655f"/><rect x="290" y="134" width="18" height="1" fill="#a27a63"/><rect x="310" y="136" width="6" height="1" fill="#b9917a"/><rect x="0" y="139" width="288" height="8" fill="#b68d70"/><rect x="0" y="139" width="288" height="1" fill="#cda487"/><rect x="0" y="147" width="288" height="1" fill="#795c59"/><rect x="-10" y="140" width="1" height="7" fill="#8c655f"/><rect x="-6" y="143" width="13" height="1" fill="#ab8265"/><rect x="14" y="145" width="7" height="1" fill="#c2997c"/><rect x="43" y="140" width="1" height="7" fill="#8c655f"/><rect x="47" y="143" width="8" height="1" fill="#ab8265"/><rect x="67" y="145" width="10" height="1" fill="#c2997c"/><rect x="96" y="140" width="1" height="7" fill="#8c655f"/><rect x="100" y="143" width="14" height="1" fill="#ab8265"/><rect x="120" y="145" width="13" height="1" fill="#c2997c"/><rect x="149" y="140" width="1" height="7" fill="#8c655f"/><rect x="153" y="143" width="21" height="1" fill="#ab8265"/><rect x="173" y="145" width="7" height="1" fill="#c2997c"/><rect x="202" y="140" width="1" height="7" fill="#8c655f"/><rect x="206" y="143" width="21" height="1" fill="#ab8265"/><rect x="226" y="145" width="6" height="1" fill="#c2997c"/><rect x="255" y="140" width="1" height="7" fill="#8c655f"/><rect x="259" y="143" width="10" height="1" fill="#ab8265"/><rect x="279" y="145" width="14" height="1" fill="#c2997c"/><rect x="0" y="148" width="288" height="8" fill="#a67d65"/><rect x="0" y="148" width="288" height="1" fill="#bd947c"/><rect x="0" y="156" width="288" height="1" fill="#795c59"/><rect x="12" y="149" width="1" height="7" fill="#8c655f"/><rect x="16" y="152" width="21" height="1" fill="#9b725a"/><rect x="36" y="154" width="9" height="1" fill="#b28971"/><rect x="65" y="149" width="1" height="7" fill="#8c655f"/><rect x="69" y="152" width="13" height="1" fill="#9b725a"/><rect x="89" y="154" width="10" height="1" fill="#b28971"/><rect x="118" y="149" width="1" height="7" fill="#8c655f"/><rect x="122" y="152" width="17" height="1" fill="#9b725a"/><rect x="142" y="154" width="11" height="1" fill="#b28971"/><rect x="171" y="149" width="1" height="7" fill="#8c655f"/><rect x="175" y="152" width="13" height="1" fill="#9b725a"/><rect x="195" y="154" width="13" height="1" fill="#b28971"/><rect x="224" y="149" width="1" height="7" fill="#8c655f"/><rect x="228" y="152" width="16" height="1" fill="#9b725a"/><rect x="248" y="154" width="11" height="1" fill="#b28971"/><rect x="277" y="149" width="1" height="7" fill="#8c655f"/><rect x="281" y="152" width="10" height="1" fill="#9b725a"/><rect x="301" y="154" width="9" height="1" fill="#b28971"/><rect x="0" y="157" width="288" height="8" fill="#be9676"/><rect x="0" y="157" width="288" height="1" fill="#d5ad8d"/><rect x="0" y="165" width="288" height="1" fill="#795c59"/><rect x="-32" y="158" width="1" height="7" fill="#8c655f"/><rect x="-28" y="161" width="14" height="1" fill="#b38b6b"/><rect x="-8" y="163" width="6" height="1" fill="#caa282"/><rect x="21" y="158" width="1" height="7" fill="#8c655f"/><rect x="25" y="161" width="9" height="1" fill="#b38b6b"/><rect x="45" y="163" width="14" height="1" fill="#caa282"/><rect x="74" y="158" width="1" height="7" fill="#8c655f"/><rect x="78" y="161" width="22" height="1" fill="#b38b6b"/><rect x="98" y="163" width="13" height="1" fill="#caa282"/><rect x="127" y="158" width="1" height="7" fill="#8c655f"/><rect x="131" y="161" width="8" height="1" fill="#b38b6b"/><rect x="151" y="163" width="11" height="1" fill="#caa282"/><rect x="180" y="158" width="1" height="7" fill="#8c655f"/><rect x="184" y="161" width="13" height="1" fill="#b38b6b"/><rect x="204" y="163" width="14" height="1" fill="#caa282"/><rect x="233" y="158" width="1" height="7" fill="#8c655f"/><rect x="237" y="161" width="11" height="1" fill="#b38b6b"/><rect x="257" y="163" width="14" height="1" fill="#caa282"/><rect x="286" y="158" width="1" height="7" fill="#8c655f"/><rect x="290" y="161" width="19" height="1" fill="#b38b6b"/><rect x="310" y="163" width="7" height="1" fill="#caa282"/><rect x="0" y="166" width="288" height="8" fill="#ad856e"/><rect x="0" y="166" width="288" height="1" fill="#c49c85"/><rect x="0" y="174" width="288" height="1" fill="#795c59"/><rect x="-10" y="167" width="1" height="7" fill="#8c655f"/><rect x="-6" y="170" width="22" height="1" fill="#a27a63"/><rect x="14" y="172" width="7" height="1" fill="#b9917a"/><rect x="43" y="167" width="1" height="7" fill="#8c655f"/><rect x="47" y="170" width="15" height="1" fill="#a27a63"/><rect x="67" y="172" width="12" height="1" fill="#b9917a"/><rect x="96" y="167" width="1" height="7" fill="#8c655f"/><rect x="100" y="170" width="21" height="1" fill="#a27a63"/><rect x="120" y="172" width="10" height="1" fill="#b9917a"/><rect x="149" y="167" width="1" height="7" fill="#8c655f"/><rect x="153" y="170" width="12" height="1" fill="#a27a63"/><rect x="173" y="172" width="7" height="1" fill="#b9917a"/><rect x="202" y="167" width="1" height="7" fill="#8c655f"/><rect x="206" y="170" width="10" height="1" fill="#a27a63"/><rect x="226" y="172" width="12" height="1" fill="#b9917a"/><rect x="255" y="167" width="1" height="7" fill="#8c655f"/><rect x="259" y="170" width="13" height="1" fill="#a27a63"/><rect x="279" y="172" width="12" height="1" fill="#b9917a"/><rect x="20" y="12" width="157" height="75" fill="#42384a"/><rect x="21" y="13" width="155" height="73" fill="#b99882"/><rect x="22" y="14" width="153" height="71" fill="#5b5363"/><rect x="25" y="17" width="147" height="65" fill="#192641"/><rect x="25" y="17" width="147" height="17" fill="#202c50"/><rect x="25" y="34" width="147" height="17" fill="#293958"/><rect x="25" y="51" width="147" height="17" fill="#344763"/><rect x="25" y="68" width="147" height="17" fill="#465b72"/><rect x="62" y="48" width="1" height="1" fill="#f7deb0"/><rect x="92" y="30" width="1" height="1" fill="#97a7c3"/><rect x="128" y="31" width="1" height="1" fill="#97a7c3"/><rect x="122" y="27" width="1" height="1" fill="#f7deb0"/><rect x="50" y="39" width="1" height="1" fill="#97a7c3"/><rect x="99" y="33" width="1" height="1" fill="#97a7c3"/><rect x="59" y="22" width="1" height="1" fill="#f7deb0"/><rect x="152" y="35" width="1" height="1" fill="#97a7c3"/><rect x="72" y="39" width="1" height="1" fill="#97a7c3"/><rect x="92" y="44" width="1" height="1" fill="#f7deb0"/><rect x="66" y="23" width="1" height="1" fill="#97a7c3"/><rect x="139" y="36" width="1" height="1" fill="#97a7c3"/><rect x="30" y="46" width="1" height="1" fill="#f7deb0"/><rect x="52" y="42" width="1" height="1" fill="#97a7c3"/><rect x="59" y="41" width="1" height="1" fill="#97a7c3"/><rect x="75" y="42" width="1" height="1" fill="#f7deb0"/><rect x="132" y="43" width="1" height="1" fill="#97a7c3"/><rect x="132" y="30" width="1" height="1" fill="#97a7c3"/><rect x="52" y="25" width="1" height="1" fill="#f7deb0"/><rect x="63" y="21" width="1" height="1" fill="#97a7c3"/><rect x="123" y="27" width="1" height="1" fill="#97a7c3"/><rect x="44" y="29" width="1" height="1" fill="#f7deb0"/><rect x="77" y="25" width="1" height="1" fill="#97a7c3"/><rect x="146" y="21" width="1" height="1" fill="#97a7c3"/><rect x="42" y="28" width="1" height="5" fill="#e1d9ba"/><rect x="40" y="30" width="5" height="1" fill="#e1d9ba"/><rect x="42" y="30" width="1" height="1" fill="#fff4d2"/><rect x="138" y="35" width="1" height="5" fill="#bfc9de"/><rect x="136" y="37" width="5" height="1" fill="#bfc9de"/><rect x="138" y="37" width="1" height="1" fill="#fff4d2"/><rect x="152" y="24" width="8" height="2" fill="#fff0c0"/><rect x="149" y="26" width="14" height="9" fill="#f1dbb2"/><rect x="152" y="35" width="8" height="2" fill="#e2cba4"/><rect x="156" y="24" width="7" height="8" fill="#202c50"/><rect x="160" y="31" width="3" height="2" fill="#202c50"/><rect x="25" y="52" width="15" height="30" fill="#4a5876"/><rect x="26" y="50" width="13" height="2" fill="#52607e"/><rect x="28" y="48" width="9" height="2" fill="#4a5876"/><rect x="29" y="44" width="1" height="6" fill="#68778b"/><rect x="29" y="43" width="1" height="1" fill="#76899e"/><rect x="28" y="56" width="2" height="3" fill="#485e7e"/><rect x="28" y="62" width="2" height="3" fill="#eed19b"/><rect x="28" y="68" width="2" height="3" fill="#eed19b"/><rect x="28" y="74" width="2" height="3" fill="#eed19b"/><rect x="33" y="56" width="2" height="3" fill="#485e7e"/><rect x="33" y="62" width="2" height="3" fill="#849eae"/><rect x="33" y="68" width="2" height="3" fill="#eed19b"/><rect x="33" y="68" width="2" height="1" fill="#fff0b4"/><rect x="38" y="62" width="2" height="3" fill="#eed19b"/><rect x="38" y="74" width="2" height="3" fill="#eed19b"/><rect x="41" y="69" width="12" height="13" fill="#4a5876"/><rect x="42" y="67" width="10" height="2" fill="#52607e"/><rect x="44" y="73" width="2" height="3" fill="#eed19b"/><rect x="44" y="73" width="2" height="1" fill="#fff0b4"/><rect x="44" y="79" width="2" height="3" fill="#485e7e"/><rect x="49" y="73" width="2" height="3" fill="#849eae"/><rect x="49" y="79" width="2" height="3" fill="#849eae"/><rect x="54" y="52" width="15" height="30" fill="#4a5876"/><rect x="55" y="50" width="13" height="2" fill="#52607e"/><rect x="57" y="48" width="9" height="2" fill="#4a5876"/><rect x="57" y="62" width="2" height="3" fill="#849eae"/><rect x="57" y="68" width="2" height="3" fill="#485e7e"/><rect x="57" y="74" width="2" height="3" fill="#849eae"/><rect x="62" y="56" width="2" height="3" fill="#eed19b"/><rect x="62" y="56" width="2" height="1" fill="#fff0b4"/><rect x="62" y="62" width="2" height="3" fill="#485e7e"/><rect x="62" y="68" width="2" height="3" fill="#eed19b"/><rect x="62" y="68" width="2" height="1" fill="#fff0b4"/><rect x="62" y="74" width="2" height="3" fill="#eed19b"/><rect x="62" y="74" width="2" height="1" fill="#fff0b4"/><rect x="67" y="62" width="2" height="3" fill="#eed19b"/><rect x="67" y="62" width="2" height="1" fill="#fff0b4"/><rect x="67" y="68" width="2" height="3" fill="#eed19b"/><rect x="67" y="68" width="2" height="1" fill="#fff0b4"/><rect x="67" y="74" width="2" height="3" fill="#eed19b"/><rect x="67" y="74" width="2" height="1" fill="#fff0b4"/><rect x="70" y="68" width="18" height="14" fill="#4a5876"/><rect x="71" y="66" width="16" height="2" fill="#52607e"/><rect x="73" y="64" width="12" height="2" fill="#4a5876"/><rect x="74" y="60" width="1" height="6" fill="#68778b"/><rect x="74" y="59" width="1" height="1" fill="#76899e"/><rect x="73" y="72" width="2" height="3" fill="#eed19b"/><rect x="73" y="78" width="2" height="3" fill="#eed19b"/><rect x="83" y="72" width="2" height="3" fill="#485e7e"/><rect x="89" y="48" width="12" height="34" fill="#4a5876"/><rect x="90" y="46" width="10" height="2" fill="#52607e"/><rect x="92" y="52" width="2" height="3" fill="#849eae"/><rect x="92" y="76" width="2" height="3" fill="#eed19b"/><rect x="97" y="58" width="2" height="3" fill="#eed19b"/><rect x="97" y="58" width="2" height="1" fill="#fff0b4"/><rect x="97" y="70" width="2" height="3" fill="#eed19b"/><rect x="97" y="70" width="2" height="1" fill="#fff0b4"/><rect x="97" y="76" width="2" height="3" fill="#485e7e"/><rect x="102" y="69" width="18" height="13" fill="#4a5876"/><rect x="103" y="67" width="16" height="2" fill="#52607e"/><rect x="105" y="65" width="12" height="2" fill="#4a5876"/><rect x="105" y="73" width="2" height="3" fill="#485e7e"/><rect x="105" y="79" width="2" height="3" fill="#eed19b"/><rect x="105" y="79" width="2" height="1" fill="#fff0b4"/><rect x="110" y="73" width="2" height="3" fill="#485e7e"/><rect x="115" y="73" width="2" height="3" fill="#eed19b"/><rect x="115" y="79" width="2" height="3" fill="#eed19b"/><rect x="115" y="79" width="2" height="1" fill="#fff0b4"/><rect x="121" y="41" width="12" height="41" fill="#4a5876"/><rect x="122" y="39" width="10" height="2" fill="#52607e"/><rect x="125" y="33" width="1" height="6" fill="#68778b"/><rect x="125" y="32" width="1" height="1" fill="#76899e"/><rect x="124" y="45" width="2" height="3" fill="#485e7e"/><rect x="124" y="51" width="2" height="3" fill="#eed19b"/><rect x="124" y="51" width="2" height="1" fill="#fff0b4"/><rect x="124" y="57" width="2" height="3" fill="#485e7e"/><rect x="124" y="75" width="2" height="3" fill="#485e7e"/><rect x="129" y="45" width="2" height="3" fill="#849eae"/><rect x="129" y="57" width="2" height="3" fill="#eed19b"/><rect x="129" y="63" width="2" height="3" fill="#eed19b"/><rect x="129" y="69" width="2" height="3" fill="#eed19b"/><rect x="129" y="69" width="2" height="1" fill="#fff0b4"/><rect x="134" y="44" width="17" height="38" fill="#4a5876"/><rect x="135" y="42" width="15" height="2" fill="#52607e"/><rect x="137" y="40" width="11" height="2" fill="#4a5876"/><rect x="137" y="48" width="2" height="3" fill="#eed19b"/><rect x="137" y="54" width="2" height="3" fill="#849eae"/><rect x="137" y="60" width="2" height="3" fill="#485e7e"/><rect x="137" y="72" width="2" height="3" fill="#485e7e"/><rect x="142" y="66" width="2" height="3" fill="#eed19b"/><rect x="142" y="66" width="2" height="1" fill="#fff0b4"/><rect x="142" y="72" width="2" height="3" fill="#eed19b"/><rect x="142" y="72" width="2" height="1" fill="#fff0b4"/><rect x="142" y="78" width="2" height="3" fill="#485e7e"/><rect x="147" y="54" width="2" height="3" fill="#849eae"/><rect x="147" y="60" width="2" height="3" fill="#849eae"/><rect x="147" y="66" width="2" height="3" fill="#485e7e"/><rect x="147" y="72" width="2" height="3" fill="#485e7e"/><rect x="152" y="38" width="19" height="44" fill="#4a5876"/><rect x="153" y="36" width="17" height="2" fill="#52607e"/><rect x="155" y="34" width="13" height="2" fill="#4a5876"/><rect x="155" y="42" width="2" height="3" fill="#eed19b"/><rect x="155" y="42" width="2" height="1" fill="#fff0b4"/><rect x="155" y="48" width="2" height="3" fill="#485e7e"/><rect x="155" y="54" width="2" height="3" fill="#485e7e"/><rect x="155" y="60" width="2" height="3" fill="#849eae"/><rect x="155" y="66" width="2" height="3" fill="#485e7e"/><rect x="155" y="78" width="2" height="3" fill="#485e7e"/><rect x="160" y="42" width="2" height="3" fill="#eed19b"/><rect x="160" y="42" width="2" height="1" fill="#fff0b4"/><rect x="160" y="54" width="2" height="3" fill="#eed19b"/><rect x="160" y="54" width="2" height="1" fill="#fff0b4"/><rect x="160" y="72" width="2" height="3" fill="#485e7e"/><rect x="165" y="42" width="2" height="3" fill="#eed19b"/><rect x="165" y="48" width="2" height="3" fill="#849eae"/><rect x="165" y="60" width="2" height="3" fill="#eed19b"/><rect x="165" y="60" width="2" height="1" fill="#fff0b4"/><rect x="165" y="72" width="2" height="3" fill="#485e7e"/><rect x="165" y="78" width="2" height="3" fill="#485e7e"/><rect x="25" y="71" width="12" height="11" fill="#25334e"/><rect x="26" y="69" width="10" height="2" fill="#2d3b56"/><rect x="29" y="63" width="1" height="6" fill="#68778b"/><rect x="29" y="62" width="1" height="1" fill="#76899e"/><rect x="33" y="75" width="2" height="3" fill="#849eae"/><rect x="38" y="44" width="14" height="38" fill="#25334e"/><rect x="39" y="42" width="12" height="2" fill="#2d3b56"/><rect x="41" y="40" width="8" height="2" fill="#25334e"/><rect x="41" y="48" width="2" height="3" fill="#eed19b"/><rect x="41" y="48" width="2" height="1" fill="#fff0b4"/><rect x="41" y="60" width="2" height="3" fill="#eed19b"/><rect x="41" y="60" width="2" height="1" fill="#fff0b4"/><rect x="41" y="66" width="2" height="3" fill="#eed19b"/><rect x="41" y="78" width="2" height="3" fill="#485e7e"/><rect x="46" y="48" width="2" height="3" fill="#eed19b"/><rect x="46" y="60" width="2" height="3" fill="#485e7e"/><rect x="46" y="72" width="2" height="3" fill="#eed19b"/><rect x="46" y="78" width="2" height="3" fill="#849eae"/><rect x="53" y="61" width="19" height="21" fill="#25334e"/><rect x="54" y="59" width="17" height="2" fill="#2d3b56"/><rect x="56" y="57" width="13" height="2" fill="#25334e"/><rect x="56" y="71" width="2" height="3" fill="#485e7e"/><rect x="56" y="77" width="2" height="3" fill="#485e7e"/><rect x="61" y="77" width="2" height="3" fill="#485e7e"/><rect x="66" y="65" width="2" height="3" fill="#eed19b"/><rect x="66" y="65" width="2" height="1" fill="#fff0b4"/><rect x="66" y="71" width="2" height="3" fill="#eed19b"/><rect x="66" y="71" width="2" height="1" fill="#fff0b4"/><rect x="73" y="60" width="23" height="22" fill="#25334e"/><rect x="74" y="58" width="21" height="2" fill="#2d3b56"/><rect x="76" y="56" width="17" height="2" fill="#25334e"/><rect x="77" y="52" width="1" height="6" fill="#68778b"/><rect x="77" y="51" width="1" height="1" fill="#76899e"/><rect x="76" y="64" width="2" height="3" fill="#eed19b"/><rect x="76" y="70" width="2" height="3" fill="#eed19b"/><rect x="76" y="70" width="2" height="1" fill="#fff0b4"/><rect x="76" y="76" width="2" height="3" fill="#849eae"/><rect x="81" y="64" width="2" height="3" fill="#485e7e"/><rect x="81" y="76" width="2" height="3" fill="#eed19b"/><rect x="81" y="76" width="2" height="1" fill="#fff0b4"/><rect x="86" y="64" width="2" height="3" fill="#eed19b"/><rect x="86" y="64" width="2" height="1" fill="#fff0b4"/><rect x="86" y="70" width="2" height="3" fill="#849eae"/><rect x="86" y="76" width="2" height="3" fill="#eed19b"/><rect x="86" y="76" width="2" height="1" fill="#fff0b4"/><rect x="91" y="64" width="2" height="3" fill="#485e7e"/><rect x="91" y="70" width="2" height="3" fill="#eed19b"/><rect x="91" y="70" width="2" height="1" fill="#fff0b4"/><rect x="91" y="76" width="2" height="3" fill="#eed19b"/><rect x="91" y="76" width="2" height="1" fill="#fff0b4"/><rect x="97" y="47" width="22" height="35" fill="#25334e"/><rect x="98" y="45" width="20" height="2" fill="#2d3b56"/><rect x="100" y="43" width="16" height="2" fill="#25334e"/><rect x="100" y="57" width="2" height="3" fill="#eed19b"/><rect x="100" y="57" width="2" height="1" fill="#fff0b4"/><rect x="100" y="69" width="2" height="3" fill="#485e7e"/><rect x="105" y="51" width="2" height="3" fill="#eed19b"/><rect x="105" y="51" width="2" height="1" fill="#fff0b4"/><rect x="105" y="57" width="2" height="3" fill="#485e7e"/><rect x="105" y="63" width="2" height="3" fill="#485e7e"/><rect x="105" y="69" width="2" height="3" fill="#eed19b"/><rect x="105" y="69" width="2" height="1" fill="#fff0b4"/><rect x="110" y="51" width="2" height="3" fill="#eed19b"/><rect x="110" y="57" width="2" height="3" fill="#eed19b"/><rect x="110" y="57" width="2" height="1" fill="#fff0b4"/><rect x="110" y="63" width="2" height="3" fill="#eed19b"/><rect x="110" y="75" width="2" height="3" fill="#eed19b"/><rect x="110" y="75" width="2" height="1" fill="#fff0b4"/><rect x="115" y="51" width="2" height="3" fill="#485e7e"/><rect x="115" y="57" width="2" height="3" fill="#849eae"/><rect x="115" y="63" width="2" height="3" fill="#eed19b"/><rect x="115" y="63" width="2" height="1" fill="#fff0b4"/><rect x="115" y="69" width="2" height="3" fill="#485e7e"/><rect x="120" y="66" width="18" height="16" fill="#25334e"/><rect x="121" y="64" width="16" height="2" fill="#2d3b56"/><rect x="123" y="62" width="12" height="2" fill="#25334e"/><rect x="123" y="70" width="2" height="3" fill="#849eae"/><rect x="128" y="70" width="2" height="3" fill="#eed19b"/><rect x="128" y="70" width="2" height="1" fill="#fff0b4"/><rect x="128" y="76" width="2" height="3" fill="#eed19b"/><rect x="133" y="70" width="2" height="3" fill="#eed19b"/><rect x="139" y="62" width="13" height="20" fill="#25334e"/><rect x="140" y="60" width="11" height="2" fill="#2d3b56"/><rect x="142" y="58" width="7" height="2" fill="#25334e"/><rect x="143" y="54" width="1" height="6" fill="#68778b"/><rect x="143" y="53" width="1" height="1" fill="#76899e"/><rect x="142" y="66" width="2" height="3" fill="#eed19b"/><rect x="142" y="66" width="2" height="1" fill="#fff0b4"/><rect x="142" y="72" width="2" height="3" fill="#eed19b"/><rect x="142" y="72" width="2" height="1" fill="#fff0b4"/><rect x="142" y="78" width="2" height="3" fill="#eed19b"/><rect x="147" y="66" width="2" height="3" fill="#eed19b"/><rect x="153" y="55" width="18" height="27" fill="#25334e"/><rect x="154" y="53" width="16" height="2" fill="#2d3b56"/><rect x="156" y="51" width="12" height="2" fill="#25334e"/><rect x="156" y="59" width="2" height="3" fill="#485e7e"/><rect x="156" y="65" width="2" height="3" fill="#849eae"/><rect x="161" y="59" width="2" height="3" fill="#eed19b"/><rect x="161" y="71" width="2" height="3" fill="#849eae"/><rect x="166" y="65" width="2" height="3" fill="#849eae"/><rect x="166" y="71" width="2" height="3" fill="#eed19b"/><rect x="166" y="71" width="2" height="1" fill="#fff0b4"/><rect x="166" y="77" width="2" height="3" fill="#849eae"/><rect x="97" y="17" width="4" height="65" fill="#bcaa9d"/><rect x="100" y="17" width="1" height="65" fill="#645867"/><rect x="25" y="53" width="147" height="3" fill="#bca99a"/><rect x="25" y="55" width="147" height="1" fill="#5e5766"/><rect x="28" y="20" width="141" height="1" fill="#7c8daa90"/><rect x="27" y="25" width="1" height="50" fill="#8ba0ad55"/><rect x="19" y="84" width="159" height="4" fill="#d1a88a"/><rect x="19" y="87" width="159" height="2" fill="#76576a"/><rect x="17" y="11" width="163" height="3" fill="#d3ad91"/><rect x="15" y="10" width="5" height="5" fill="#efd2aa"/><rect x="177" y="10" width="5" height="5" fill="#efd2aa"/><rect x="21" y="15" width="9" height="58" fill="#54495b"/><rect x="19" y="17" width="13" height="54" fill="#54495b"/><rect x="21" y="16" width="9" height="56" fill="#426e72"/><rect x="20" y="17" width="11" height="54" fill="#426e72"/><rect x="22" y="17" width="7" height="1" fill="#5b878b"/><rect x="22" y="17" width="3" height="48" fill="#5a868a"/><rect x="28" y="17" width="2" height="48" fill="#2f5b5f"/><rect x="19" y="65" width="13" height="3" fill="#f0bf82"/><rect x="20" y="69" width="11" height="7" fill="#4e7a7e"/><rect x="165" y="15" width="9" height="58" fill="#54495b"/><rect x="163" y="17" width="13" height="54" fill="#54495b"/><rect x="165" y="16" width="9" height="56" fill="#426e72"/><rect x="164" y="17" width="11" height="54" fill="#426e72"/><rect x="166" y="17" width="7" height="1" fill="#5b878b"/><rect x="166" y="17" width="3" height="48" fill="#5a868a"/><rect x="172" y="17" width="2" height="48" fill="#2f5b5f"/><rect x="163" y="65" width="13" height="3" fill="#f0bf82"/><rect x="164" y="69" width="11" height="7" fill="#4e7a7e"/><rect x="35" y="11" width="19" height="1" fill="#715d70"/><rect x="38" y="12" width="1" height="3" fill="#715d70"/><rect x="37" y="14" width="3" height="3" fill="#d6dfcc"/><rect x="38" y="15" width="1" height="1" fill="#fff1c8"/><rect x="52" y="12" width="19" height="1" fill="#715d70"/><rect x="55" y="13" width="1" height="3" fill="#715d70"/><rect x="54" y="15" width="3" height="3" fill="#f2d7a1"/><rect x="55" y="16" width="1" height="1" fill="#fff1c8"/><rect x="69" y="13" width="19" height="1" fill="#715d70"/><rect x="72" y="14" width="1" height="3" fill="#715d70"/><rect x="71" y="16" width="3" height="3" fill="#f2d7a1"/><rect x="72" y="17" width="1" height="1" fill="#fff1c8"/><rect x="86" y="13" width="19" height="1" fill="#715d70"/><rect x="89" y="14" width="1" height="3" fill="#715d70"/><rect x="88" y="16" width="3" height="3" fill="#f2d7a1"/><rect x="89" y="17" width="1" height="1" fill="#fff1c8"/><rect x="103" y="13" width="19" height="1" fill="#715d70"/><rect x="106" y="14" width="1" height="3" fill="#715d70"/><rect x="105" y="16" width="3" height="3" fill="#f2d7a1"/><rect x="106" y="17" width="1" height="1" fill="#fff1c8"/><rect x="120" y="13" width="19" height="1" fill="#715d70"/><rect x="123" y="14" width="1" height="3" fill="#715d70"/><rect x="122" y="16" width="3" height="3" fill="#f2d7a1"/><rect x="123" y="17" width="1" height="1" fill="#fff1c8"/><rect x="137" y="12" width="19" height="1" fill="#715d70"/><rect x="140" y="13" width="1" height="3" fill="#715d70"/><rect x="139" y="15" width="3" height="3" fill="#f2d7a1"/><rect x="140" y="16" width="1" height="1" fill="#fff1c8"/><rect x="154" y="11" width="19" height="1" fill="#715d70"/><rect x="157" y="12" width="1" height="3" fill="#715d70"/><rect x="156" y="14" width="3" height="3" fill="#d6dfcc"/><rect x="157" y="15" width="1" height="1" fill="#fff1c8"/><rect x="41" y="67" width="1" height="9" fill="#406c68"/><rect x="39" y="68" width="4" height="3" fill="#69ab91"/><rect x="42" y="64" width="3" height="4" fill="#69ab91"/><rect x="43" y="70" width="4" height="2" fill="#69ab91"/><rect x="38" y="76" width="9" height="2" fill="#e3b184"/><rect x="39" y="78" width="7" height="6" fill="#b57868"/><rect x="40" y="79" width="2" height="4" fill="#e1a58c"/><rect x="39" y="83" width="7" height="1" fill="#705359"/><rect x="149" y="67" width="1" height="9" fill="#406c68"/><rect x="147" y="68" width="4" height="3" fill="#9ac891"/><rect x="150" y="64" width="3" height="4" fill="#9ac891"/><rect x="151" y="70" width="4" height="2" fill="#9ac891"/><rect x="146" y="76" width="9" height="2" fill="#e3b184"/><rect x="147" y="78" width="7" height="6" fill="#b57868"/><rect x="148" y="79" width="2" height="4" fill="#e1a58c"/><rect x="147" y="83" width="7" height="1" fill="#705359"/><rect x="58" y="83" width="19" height="5" fill="#54434c"/><rect x="59" y="84" width="17" height="3" fill="#d99079"/><rect x="61" y="84" width="14" height="2" fill="#e9d6b6"/><rect x="59" y="84" width="2" height="3" fill="#d99079"/><rect x="189" y="19" width="36" height="28" fill="#583e51"/><rect x="190" y="20" width="34" height="26" fill="#d8aa87"/><rect x="192" y="22" width="30" height="22" fill="#a27f6c"/><rect x="194" y="24" width="9" height="8" fill="#edcd9c"/><rect x="196" y="26" width="5" height="1" fill="#c5a574"/><rect x="196" y="28" width="4" height="1" fill="#caaa79"/><rect x="198" y="24" width="1" height="1" fill="#865d65"/><rect x="206" y="24" width="9" height="8" fill="#d3d7ac"/><rect x="208" y="26" width="5" height="1" fill="#abaf84"/><rect x="208" y="28" width="4" height="1" fill="#b0b489"/><rect x="210" y="24" width="1" height="1" fill="#865d65"/><rect x="194" y="34" width="9" height="8" fill="#dfb3b5"/><rect x="196" y="36" width="5" height="1" fill="#b78b8d"/><rect x="196" y="38" width="4" height="1" fill="#bc9092"/><rect x="198" y="34" width="1" height="1" fill="#865d65"/><rect x="206" y="34" width="9" height="8" fill="#f0bf82"/><rect x="208" y="36" width="5" height="1" fill="#c8975a"/><rect x="208" y="38" width="4" height="1" fill="#cd9c5f"/><rect x="210" y="34" width="1" height="1" fill="#865d65"/><rect x="198" y="55" width="18" height="22" fill="#453445"/><rect x="196" y="57" width="22" height="18" fill="#453445"/><rect x="198" y="56" width="18" height="20" fill="#e8c9ae"/><rect x="197" y="57" width="20" height="18" fill="#e8c9ae"/><rect x="199" y="57" width="16" height="1" fill="#ffe2c7"/><rect x="199" y="58" width="16" height="16" fill="#e4d9c6"/><rect x="206" y="61" width="1" height="7" fill="#614b5a"/><rect x="207" y="67" width="5" height="1" fill="#614b5a"/><rect x="202" y="61" width="1" height="1" fill="#ad927f"/><rect x="239" y="16" width="37" height="69" fill="#453747"/><rect x="240" y="17" width="35" height="67" fill="#a07965"/><rect x="242" y="20" width="31" height="62" fill="#534758"/><rect x="244" y="26" width="3" height="12" fill="#d3a2a5"/><rect x="245" y="28" width="1" height="1" fill="#f3d6b6"/><rect x="246" y="26" width="1" height="12" fill="#bb8a8d"/><rect x="248" y="30" width="4" height="8" fill="#83b6ad"/><rect x="249" y="32" width="2" height="1" fill="#f3d6b6"/><rect x="251" y="30" width="1" height="8" fill="#6b9e95"/><rect x="253" y="26" width="3" height="12" fill="#f3bf78"/><rect x="254" y="28" width="1" height="1" fill="#f3d6b6"/><rect x="255" y="26" width="1" height="12" fill="#dba760"/><rect x="257" y="29" width="3" height="9" fill="#d3a2a5"/><rect x="258" y="31" width="1" height="1" fill="#f3d6b6"/><rect x="259" y="29" width="1" height="9" fill="#bb8a8d"/><rect x="261" y="24" width="3" height="14" fill="#b2ca92"/><rect x="262" y="26" width="1" height="1" fill="#f3d6b6"/><rect x="263" y="24" width="1" height="14" fill="#9ab27a"/><rect x="265" y="26" width="3" height="12" fill="#8b9fc0"/><rect x="266" y="28" width="1" height="1" fill="#f3d6b6"/><rect x="267" y="26" width="1" height="12" fill="#7387a8"/><rect x="269" y="23" width="5" height="15" fill="#b2ca92"/><rect x="270" y="25" width="3" height="1" fill="#f3d6b6"/><rect x="273" y="23" width="1" height="15" fill="#9ab27a"/><rect x="241" y="38" width="33" height="3" fill="#d0a482"/><rect x="242" y="41" width="31" height="1" fill="#705264"/><rect x="244" y="50" width="7" height="8" fill="#4f4147"/><rect x="245" y="51" width="5" height="6" fill="#bfdae0"/><rect x="246" y="51" width="3" height="1" fill="#795b58"/><rect x="251" y="52" width="3" height="4" fill="#4f4147"/><rect x="251" y="53" width="2" height="2" fill="#bfdae0"/><rect x="245" y="57" width="5" height="1" fill="#a1bcc2"/><rect x="257" y="49" width="4" height="9" fill="#d99079"/><rect x="258" y="51" width="2" height="1" fill="#f3d6b6"/><rect x="260" y="49" width="1" height="9" fill="#c17861"/><rect x="262" y="48" width="5" height="10" fill="#d3a2a5"/><rect x="263" y="50" width="3" height="1" fill="#f3d6b6"/><rect x="266" y="48" width="1" height="10" fill="#bb8a8d"/><rect x="268" y="44" width="5" height="14" fill="#a69ccc"/><rect x="269" y="46" width="3" height="1" fill="#f3d6b6"/><rect x="272" y="44" width="1" height="14" fill="#8e84b4"/><rect x="241" y="58" width="33" height="3" fill="#d0a482"/><rect x="242" y="61" width="31" height="1" fill="#705264"/><rect x="244" y="62" width="3" height="16" fill="#a69ccc"/><rect x="245" y="64" width="1" height="1" fill="#f3d6b6"/><rect x="246" y="62" width="1" height="16" fill="#8e84b4"/><rect x="248" y="62" width="4" height="16" fill="#8b9fc0"/><rect x="249" y="64" width="2" height="1" fill="#f3d6b6"/><rect x="251" y="62" width="1" height="16" fill="#7387a8"/><rect x="253" y="64" width="3" height="14" fill="#a69ccc"/><rect x="254" y="66" width="1" height="1" fill="#f3d6b6"/><rect x="255" y="64" width="1" height="14" fill="#8e84b4"/><rect x="257" y="66" width="3" height="12" fill="#83b6ad"/><rect x="258" y="68" width="1" height="1" fill="#f3d6b6"/><rect x="259" y="66" width="1" height="12" fill="#6b9e95"/><rect x="261" y="64" width="4" height="14" fill="#f3bf78"/><rect x="262" y="66" width="2" height="1" fill="#f3d6b6"/><rect x="264" y="64" width="1" height="14" fill="#dba760"/><rect x="266" y="70" width="3" height="8" fill="#d3a2a5"/><rect x="267" y="72" width="1" height="1" fill="#f3d6b6"/><rect x="268" y="70" width="1" height="8" fill="#bb8a8d"/><rect x="241" y="78" width="33" height="3" fill="#d0a482"/><rect x="242" y="81" width="31" height="1" fill="#705264"/><rect x="238" y="14" width="39" height="4" fill="#d7ad89"/><rect x="242" y="15" width="31" height="1" fill="#f2c7a0"/><rect x="181" y="11" width="1" height="77" fill="#4a6671"/><rect x="232" y="11" width="1" height="77" fill="#4f6b76"/><rect x="11" y="70" width="2" height="23" fill="#3c7166"/><rect x="8" y="76" width="5" height="4" fill="#83c4a3"/><rect x="6" y="72" width="5" height="5" fill="#72b392"/><rect x="13" y="71" width="5" height="5" fill="#83c4a3"/><rect x="16" y="69" width="4" height="4" fill="#90d1b0"/><rect x="10" y="65" width="5" height="6" fill="#83c4a3"/><rect x="7" y="84" width="6" height="4" fill="#75b695"/><rect x="13" y="80" width="6" height="5" fill="#83c4a3"/><rect x="12" y="75" width="2" height="3" fill="#c2da99"/><rect x="5" y="90" width="15" height="4" fill="#f0c499"/><rect x="6" y="94" width="13" height="9" fill="#b67a72"/><rect x="8" y="96" width="3" height="6" fill="#db9c85"/><rect x="17" y="95" width="2" height="7" fill="#8b5966"/><rect x="7" y="102" width="11" height="1" fill="#694b55"/><rect x="274" y="68" width="2" height="23" fill="#3c7166"/><rect x="271" y="74" width="5" height="4" fill="#a7cb91"/><rect x="269" y="70" width="5" height="5" fill="#96ba80"/><rect x="276" y="69" width="5" height="5" fill="#a7cb91"/><rect x="279" y="67" width="4" height="4" fill="#b4d89e"/><rect x="273" y="63" width="5" height="6" fill="#a7cb91"/><rect x="270" y="82" width="6" height="4" fill="#99bd83"/><rect x="276" y="78" width="6" height="5" fill="#a7cb91"/><rect x="275" y="73" width="2" height="3" fill="#c2da99"/><rect x="268" y="88" width="15" height="4" fill="#f0c499"/><rect x="269" y="92" width="13" height="9" fill="#b67a72"/><rect x="271" y="94" width="3" height="6" fill="#db9c85"/><rect x="280" y="93" width="2" height="7" fill="#8b5966"/><rect x="270" y="100" width="11" height="1" fill="#694b55"/><rect x="72" y="111" width="143" height="43" fill="#765460"/><rect x="70" y="113" width="147" height="39" fill="#765460"/><rect x="72" y="112" width="143" height="41" fill="#a56b52"/><rect x="71" y="113" width="145" height="39" fill="#a56b52"/><rect x="73" y="113" width="141" height="1" fill="#be846b"/><rect x="74" y="115" width="139" height="35" fill="#b57b62"/><rect x="77" y="118" width="133" height="29" fill="#c1876e"/><rect x="77" y="115" width="4" height="1" fill="#f0bf82"/><rect x="77" y="149" width="4" height="1" fill="#f0bf82"/><rect x="89" y="115" width="4" height="1" fill="#f0bf82"/><rect x="89" y="149" width="4" height="1" fill="#f0bf82"/><rect x="101" y="115" width="4" height="1" fill="#f0bf82"/><rect x="101" y="149" width="4" height="1" fill="#f0bf82"/><rect x="113" y="115" width="4" height="1" fill="#f0bf82"/><rect x="113" y="149" width="4" height="1" fill="#f0bf82"/><rect x="125" y="115" width="4" height="1" fill="#f0bf82"/><rect x="125" y="149" width="4" height="1" fill="#f0bf82"/><rect x="137" y="115" width="4" height="1" fill="#f0bf82"/><rect x="137" y="149" width="4" height="1" fill="#f0bf82"/><rect x="149" y="115" width="4" height="1" fill="#f0bf82"/><rect x="149" y="149" width="4" height="1" fill="#f0bf82"/><rect x="161" y="115" width="4" height="1" fill="#f0bf82"/><rect x="161" y="149" width="4" height="1" fill="#f0bf82"/><rect x="173" y="115" width="4" height="1" fill="#f0bf82"/><rect x="173" y="149" width="4" height="1" fill="#f0bf82"/><rect x="185" y="115" width="4" height="1" fill="#f0bf82"/><rect x="185" y="149" width="4" height="1" fill="#f0bf82"/><rect x="197" y="115" width="4" height="1" fill="#f0bf82"/><rect x="197" y="149" width="4" height="1" fill="#f0bf82"/><rect x="90" y="130" width="2" height="5" fill="#d99f86"/><rect x="88" y="132" width="6" height="1" fill="#d99f86"/><rect x="112" y="130" width="2" height="5" fill="#d99f86"/><rect x="110" y="132" width="6" height="1" fill="#d99f86"/><rect x="134" y="130" width="2" height="5" fill="#d99f86"/><rect x="132" y="132" width="6" height="1" fill="#d99f86"/><rect x="156" y="130" width="2" height="5" fill="#d99f86"/><rect x="154" y="132" width="6" height="1" fill="#d99f86"/><rect x="178" y="130" width="2" height="5" fill="#d99f86"/><rect x="176" y="132" width="6" height="1" fill="#d99f86"/><rect x="32" y="117" width="38" height="22" fill="#453445"/><rect x="30" y="119" width="42" height="18" fill="#453445"/><rect x="32" y="118" width="38" height="20" fill="#83aba1"/><rect x="31" y="119" width="40" height="18" fill="#83aba1"/><rect x="33" y="119" width="36" height="1" fill="#9cc4ba"/><rect x="30" y="125" width="42" height="17" fill="#453445"/><rect x="28" y="127" width="46" height="13" fill="#453445"/><rect x="30" y="126" width="42" height="15" fill="#8fb7ad"/><rect x="29" y="127" width="44" height="13" fill="#8fb7ad"/><rect x="31" y="127" width="40" height="1" fill="#a8d0c6"/><rect x="32" y="131" width="38" height="8" fill="#9ec6bc"/><rect x="33" y="122" width="12" height="11" fill="#efd7b8"/><rect x="58" y="122" width="11" height="10" fill="#f0c5cb"/><rect x="31" y="142" width="3" height="3" fill="#675363"/><rect x="68" y="142" width="3" height="3" fill="#675363"/><rect x="45" y="123" width="18" height="8" fill="#58434d"/><rect x="44" y="125" width="19" height="6" fill="#e5b58e"/><rect x="49" y="121" width="12" height="8" fill="#e5b58e"/><rect x="50" y="119" width="3" height="4" fill="#e5b58e"/><rect x="58" y="119" width="3" height="4" fill="#e5b58e"/><rect x="51" y="120" width="1" height="2" fill="#d58f9c"/><rect x="59" y="120" width="1" height="2" fill="#d58f9c"/><rect x="52" y="124" width="2" height="1" fill="#574452"/><rect x="57" y="124" width="2" height="1" fill="#574452"/><rect x="55" y="126" width="2" height="1" fill="#bd7c80"/><rect x="44" y="124" width="4" height="2" fill="#c89871"/><rect x="43" y="123" width="2" height="4" fill="#c89871"/><rect x="46" y="130" width="14" height="1" fill="#d6a67f"/><rect x="217" y="126" width="30" height="21" fill="#65475a"/><rect x="215" y="128" width="34" height="17" fill="#65475a"/><rect x="217" y="127" width="30" height="19" fill="#a77a69"/><rect x="216" y="128" width="32" height="17" fill="#a77a69"/><rect x="218" y="128" width="28" height="1" fill="#c09382"/><rect x="217" y="128" width="30" height="4" fill="#dcb393"/><rect x="219" y="135" width="26" height="6" fill="#ca9b82"/><rect x="230" y="137" width="4" height="1" fill="#76586a"/><rect x="219" y="146" width="3" height="4" fill="#694d57"/><rect x="242" y="146" width="3" height="4" fill="#694d57"/><rect x="219" y="122" width="19" height="5" fill="#54434c"/><rect x="220" y="123" width="17" height="3" fill="#d99079"/><rect x="222" y="123" width="14" height="2" fill="#e9d6b6"/><rect x="220" y="123" width="2" height="3" fill="#d99079"/><rect x="220" y="118" width="17" height="5" fill="#54434c"/><rect x="221" y="119" width="15" height="3" fill="#f3bf78"/><rect x="223" y="119" width="12" height="2" fill="#e9d6b6"/><rect x="221" y="119" width="2" height="3" fill="#f3bf78"/><rect x="243" y="107" width="1" height="9" fill="#406c68"/><rect x="241" y="108" width="4" height="3" fill="#9ac891"/><rect x="244" y="104" width="3" height="4" fill="#9ac891"/><rect x="245" y="110" width="4" height="2" fill="#9ac891"/><rect x="240" y="116" width="9" height="2" fill="#e3b184"/><rect x="241" y="118" width="7" height="6" fill="#b57868"/><rect x="242" y="119" width="2" height="4" fill="#e1a58c"/><rect x="241" y="123" width="7" height="1" fill="#705359"/><rect x="88" y="151" width="112" height="6" fill="#46334c38"/><rect x="95" y="141" width="4" height="17" fill="#664c57"/><rect x="189" y="141" width="4" height="17" fill="#664c57"/><rect x="96" y="142" width="2" height="12" fill="#b27f5a"/><rect x="190" y="142" width="2" height="12" fill="#b27f5a"/><rect x="165" y="115" width="18" height="24" fill="#39374c"/><rect x="163" y="117" width="22" height="20" fill="#39374c"/><rect x="165" y="116" width="18" height="22" fill="#7c6ba2"/><rect x="164" y="117" width="20" height="20" fill="#7c6ba2"/><rect x="166" y="117" width="16" height="1" fill="#9584bb"/><rect x="167" y="117" width="14" height="2" fill="#9483ba"/><rect x="173" y="139" width="3" height="4" fill="#5d5161"/><rect x="166" y="102" width="16" height="17" fill="#4a3646"/><rect x="164" y="105" width="20" height="11" fill="#4a3646"/><rect x="167" y="101" width="14" height="3" fill="#302e44"/><rect x="165" y="103" width="18" height="6" fill="#302e44"/><rect x="166" y="107" width="16" height="11" fill="#a96e55"/><rect x="167" y="106" width="14" height="13" fill="#a96e55"/><rect x="165" y="106" width="3" height="9" fill="#302e44"/><rect x="180" y="106" width="3" height="8" fill="#302e44"/><rect x="168" y="104" width="12" height="3" fill="#302e44"/><rect x="167" y="106" width="4" height="3" fill="#302e44"/><rect x="169" y="103" width="8" height="1" fill="#4e4c62"/><rect x="179" y="99" width="5" height="5" fill="#302e44"/><rect x="180" y="100" width="2" height="2" fill="#e4a3ae"/><rect x="169" y="110" width="3" height="3" fill="#433748"/><rect x="169" y="110" width="1" height="1" fill="#fff3d7"/><rect x="177" y="110" width="3" height="3" fill="#433748"/><rect x="177" y="110" width="1" height="1" fill="#fff3d7"/><rect x="167" y="114" width="3" height="2" fill="#91563d"/><rect x="178" y="114" width="3" height="2" fill="#91563d"/><rect x="173" y="115" width="3" height="1" fill="#a16a6b"/><rect x="172" y="118" width="4" height="3" fill="#a96e55"/><rect x="168" y="120" width="12" height="13" fill="#484258"/><rect x="166" y="122" width="16" height="9" fill="#484258"/><rect x="168" y="121" width="12" height="11" fill="#b6a5dc"/><rect x="167" y="122" width="14" height="9" fill="#b6a5dc"/><rect x="169" y="122" width="10" height="1" fill="#cfbef5"/><rect x="168" y="122" width="12" height="1" fill="#ccbbf2"/><rect x="168" y="126" width="12" height="1" fill="#a291c8"/><rect x="172" y="120" width="4" height="2" fill="#e1d5bc"/><rect x="164" y="125" width="4" height="5" fill="#ac9bd2"/><rect x="180" y="125" width="4" height="5" fill="#b6a5dc"/><rect x="164" y="129" width="4" height="3" fill="#a96e55"/><rect x="180" y="130" width="4" height="3" fill="#a96e55"/><rect x="91" y="135" width="106" height="7" fill="#63465a"/><rect x="92" y="136" width="104" height="5" fill="#c18e69"/><rect x="92" y="136" width="104" height="2" fill="#dba883"/><rect x="92" y="140" width="104" height="1" fill="#a87550"/><rect x="110" y="112" width="19" height="16" fill="#423a50"/><rect x="108" y="114" width="23" height="12" fill="#423a50"/><rect x="110" y="113" width="19" height="14" fill="#77788e"/><rect x="109" y="114" width="21" height="12" fill="#77788e"/><rect x="111" y="114" width="17" height="1" fill="#9091a7"/><rect x="110" y="114" width="19" height="11" fill="#182f4c"/><rect x="111" y="115" width="17" height="9" fill="#355a71"/><rect x="112" y="116" width="15" height="2" fill="#79b9ba"/><rect x="112" y="119" width="12" height="1" fill="#a8d5ce"/><rect x="112" y="121" width="7" height="1" fill="#e1cda0"/><rect x="112" y="123" width="10" height="1" fill="#a8d5ce"/><rect x="126" y="126" width="2" height="1" fill="#b1e8a7"/><rect x="119" y="128" width="3" height="4" fill="#7e879b"/><rect x="115" y="132" width="11" height="2" fill="#60556a"/><rect x="162" y="132" width="21" height="3" fill="#4f5066"/><rect x="164" y="132" width="17" height="1" fill="#d1d0cc"/><rect x="165" y="132" width="1" height="1" fill="#777c96"/><rect x="168" y="132" width="1" height="1" fill="#777c96"/><rect x="171" y="132" width="1" height="1" fill="#777c96"/><rect x="174" y="132" width="1" height="1" fill="#777c96"/><rect x="177" y="132" width="1" height="1" fill="#777c96"/><rect x="83" y="107" width="28" height="23" fill="#f4c88916"/><rect x="87" y="110" width="20" height="19" fill="#ffe2a225"/><rect x="96" y="120" width="2" height="12" fill="#635262"/><rect x="92" y="132" width="10" height="2" fill="#694b58"/><rect x="93" y="131" width="8" height="1" fill="#bc947d"/><rect x="92" y="110" width="10" height="2" fill="#584456"/><rect x="90" y="112" width="14" height="8" fill="#ffdca4"/><rect x="89" y="119" width="16" height="2" fill="#ac795f"/><rect x="92" y="113" width="10" height="2" fill="#fff0cf"/><rect x="93" y="121" width="8" height="2" fill="#ffe5aa"/><rect x="187" y="126" width="7" height="8" fill="#4f4147"/><rect x="188" y="127" width="5" height="6" fill="#ddb9c7"/><rect x="189" y="127" width="3" height="1" fill="#795b58"/><rect x="194" y="128" width="3" height="4" fill="#4f4147"/><rect x="194" y="129" width="2" height="2" fill="#ddb9c7"/><rect x="188" y="133" width="5" height="1" fill="#bf9ba9"/><rect x="0" y="0" width="4" height="168" fill="#3b384c"/><rect x="284" y="0" width="4" height="168" fill="#3b384c"/><rect x="4" y="0" width="280" height="2" fill="#757184"/><rect x="0" y="165" width="288" height="3" fill="#5a4553"/><rect x="0" y="164" width="288" height="1" fill="#d8a98b"/></svg></div></div>
-  <div class="account-panel">
-   <div class="account-top"><strong data-i18n="accountTitle">Player account</strong><select id="authLanguage" aria-label="Language" data-i18n-aria="language"><option value="en">English</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="zh">简体中文</option></select></div>
-   <div class="auth-tabs" role="tablist"><button class="btn" type="button" id="tabLogin" aria-selected="true" role="tab" data-i18n="accountLogin">Log in</button><button class="btn" type="button" id="tabSignup" aria-selected="false" role="tab" data-i18n="accountSignup">Sign up</button></div>
-   <form id="authForm">
-    <label for="authName" data-i18n="accountUser">Username</label><input id="authName" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required minlength="3" maxlength="24">
-    <label for="authPassword" data-i18n="accountPass">Password</label><input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
-    <button id="authSubmit" class="btn gold" type="submit" data-i18n="accountLogin">Log in</button>
-   </form>
-   <p id="authStatus" role="status" aria-live="polite"></p>
-   <p class="account-note" data-i18n="accountHint">Username: 3–24 characters. Password: at least 8 characters. No email required.</p>
-   <p class="account-note" data-i18n="accountPrivacy">Your username, protected password and game progress are kept on the server. No email means no automatic password recovery.</p>
-  </div>
- </div>
-</section>
-<div class="app" id="app" hidden inert>
+<div class="app" id="app">
 <header class="topbar">
   <div class="brand"><canvas class="brand-icon" id="brandIcon" width="32" height="32" aria-hidden="true"></canvas><h1>PIXEL OFFICE TYCOON <span class="hard-badge" data-i18n="hard">HARD MODE</span></h1></div>
-  <div class="top-actions"><span class="save-status" id="saveStatus" aria-live="polite" data-i18n="autosave">Autosave</span><button class="btn" id="saveBtn" data-i18n-title="saveTitle" data-i18n-aria="saveTitle" title="Save game"><span class="save-full" data-i18n="save">Save</span><span class="save-compact" data-i18n="saveShort">Save</span></button><button class="btn language-btn" id="languageBtn" data-i18n-aria="language" data-i18n-title="language" aria-label="Language" title="Language" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span id="languageCode">EN</span></button><button class="btn" id="rewardsBtn" data-i18n-aria="rewards" data-i18n-title="rewards" aria-label="Reward Center" title="Reward Center" aria-haspopup="dialog"><canvas class="reward-pixel" id="rewardMiniIcon" width="24" height="24" aria-hidden="true"></canvas><span id="rewardBtnText" data-i18n="rewards">Rewards</span><span class="boost-short" id="rewardBoostChip" hidden>2×</span></button><button class="btn" id="scoreBtn" type="button" data-i18n-aria="scoreTitle" data-i18n-title="scoreTitle" aria-label="Leaderboard" title="Leaderboard" aria-haspopup="dialog"><span class="score-trophy" aria-hidden="true">🏆</span><span id="scoreBtnText" data-i18n="scoreTitle">Leaderboard</span></button><button class="btn" id="settingsBtn" data-i18n-aria="settings" data-i18n-title="settings" aria-label="Settings" title="Settings">⚙</button></div>
+  <div class="top-actions"><span class="save-status" id="saveStatus" aria-live="polite" data-i18n="autosave">Autosave</span><button class="btn" id="saveBtn" data-i18n-title="saveTitle" data-i18n-aria="saveTitle" title="Save game"><span class="save-full" data-i18n="save">Save</span><span class="save-compact" data-i18n="saveShort">Save</span></button><button class="btn language-btn" id="languageBtn" data-i18n-aria="language" data-i18n-title="language" aria-label="Language" title="Language" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span id="languageCode">EN</span></button><button class="btn" id="rewardsBtn" data-i18n-aria="rewards" data-i18n-title="rewards" aria-label="Reward Center" title="Reward Center" aria-haspopup="dialog"><canvas class="reward-pixel" id="rewardMiniIcon" width="24" height="24" aria-hidden="true"></canvas><span id="rewardBtnText" data-i18n="rewards">Rewards</span><span class="boost-short" id="rewardBoostChip" hidden>2×</span></button><button class="btn" id="settingsBtn" data-i18n-aria="settings" data-i18n-title="settings" aria-label="Settings" title="Settings">⚙</button></div>
 </header>
 <section class="hud" data-i18n-aria="officeInfo" aria-label="Office information">
   <div class="hud-cell money"><span class="hud-label" data-i18n="money">Money</span><strong class="hud-val" id="money">$25</strong></div>
@@ -384,23 +295,7 @@ html:not(.account-active) #app{display:none!important}
 <input class="audio-range" id="musicVolume" type="range" min="0" max="100" value="25" data-i18n-aria="audioMusicVolume" aria-label="Music volume">
 <div class="audio-control"><label class="audio-switch"><input id="clickEnabled" type="checkbox"><span data-i18n="audioEffects">Button sounds</span></label><output id="clickVolumeText" for="clickVolume">15%</output></div>
 <input class="audio-range" id="clickVolume" type="range" min="0" max="100" value="15" data-i18n-aria="audioEffectsVolume" aria-label="Button sound volume">
-<p id="audioAssetNote" data-i18n="audioPending">Audio files have not been added yet.</p></section><div id="accountInfo"><span data-i18n="accountUser">Username</span>: <strong id="accountName"></strong><p id="cloudInfo" aria-live="polite"></p><button class="btn" id="logoutBtn" data-i18n="accountLogout">Log out</button></div><p data-i18n="backupInfo">Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.</p><textarea id="backupText" data-i18n-aria="saveText" aria-label="Game save text" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button class="btn" id="copyBackup" data-i18n="copy">Copy</button><button class="btn green" id="loadBackup" data-i18n="load">Load</button><button class="btn" id="closeBackup" data-i18n="close">Close</button></div><button class="btn danger" id="resetBtn" data-i18n="resetGame">Reset game</button></dialog>
-<dialog id="leaderboardDialog" aria-labelledby="scoreHeading">
-  <div class="score-heading"><h2 id="scoreHeading" data-i18n="scoreTitle">Leaderboard</h2><button class="btn" type="button" id="closeScore" data-i18n-aria="close" aria-label="Close">✕</button></div>
-  <div class="score-periods" role="group" data-i18n-aria="scoreTitle" aria-label="Leaderboard">
-    <button class="btn" type="button" data-score-period="daily" aria-pressed="true" data-i18n="scoreDaily">Daily</button>
-    <button class="btn" type="button" data-score-period="weekly" aria-pressed="false" data-i18n="scoreWeekly">Weekly</button>
-    <button class="btn" type="button" data-score-period="monthly" aria-pressed="false" data-i18n="scoreMonthly">Monthly</button>
-  </div>
-  <p class="score-note" data-i18n="scoreNote">Net earnings including saved rewards. UTC resets: daily at midnight, weekly on Monday, monthly on the 1st.</p>
-  <p class="score-note" id="scoreResetAt" aria-live="off"></p>
-  <div class="score-summary"><span id="scoreMine" aria-live="polite">—</span><button type="button" class="btn" id="refreshScore" data-i18n="scoreRefresh">Refresh</button></div>
-  <p id="scoreStatus" role="status" aria-live="polite"></p>
-  <div class="score-table-wrap" id="scoreScroll" tabindex="0" data-i18n-aria="scoreTitle" aria-label="Leaderboard">
-    <table class="score-table"><thead><tr><th scope="col" data-i18n="scoreRank">Rank</th><th scope="col" data-i18n="scorePlayer">Player</th><th scope="col" data-i18n="scoreEarned">Earned</th></tr></thead><tbody id="scoreRows"></tbody></table>
-  </div>
-  <div class="score-pager"><button type="button" class="btn" id="scorePrev" data-i18n-aria="scorePrevious" aria-label="Previous page" disabled>‹</button><span id="scorePage">—</span><button type="button" class="btn" id="scoreNext" data-i18n-aria="scoreNext" aria-label="Next page" disabled>›</button></div>
-</dialog>
+<p id="audioAssetNote" data-i18n="audioPending">Audio files have not been added yet.</p></section><p data-i18n="backupInfo">Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.</p><textarea id="backupText" data-i18n-aria="saveText" aria-label="Game save text" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button class="btn" id="copyBackup" data-i18n="copy">Copy</button><button class="btn green" id="loadBackup" data-i18n="load">Load</button><button class="btn" id="closeBackup" data-i18n="close">Close</button></div><button class="btn danger" id="resetBtn" data-i18n="resetGame">Reset game</button></dialog>
 <dialog id="resetDialog"><h2 data-i18n="resetQuestion">Reset game?</h2><p data-i18n="resetInfo">Money, staff, rooms and all upgrades will be deleted. This cannot be undone.</p><div class="actions"><button class="btn" id="cancelReset" data-i18n="cancel" autofocus>Cancel</button><button class="btn reset-confirm" id="confirmReset" data-i18n="reset">Reset</button></div></dialog>
 <script>
 (function(){
@@ -420,7 +315,7 @@ html:not(.account-active) #app{display:none!important}
 const LANGS=["en","ru","tr","zh"], LANG_CODES={en:"EN",ru:"RU",tr:"TR",zh:"中文"};
 const LANG_KEY="pixel-office-tycoon-language-v1";
 const WORDS={
- rewardSavePending:["Reward received; cloud save is pending. Keep the game open.", "Награда получена; сохранение ещё не завершено. Не закрывайте игру.", "Ödül alındı; bulut kaydı bekliyor. Oyunu açık tut.", "奖励已发放，云端保存尚未完成。请保持游戏开启。"],
+ rewardSavePending:["Reward received, but browser saving failed. Make a backup in Settings.", "Награда получена, но сохранить не удалось. Сделайте резервную копию в настройках.", "Ödül alındı ancak tarayıcı kaydı başarısız. Ayarlardan yedek al.", "奖励已发放，但浏览器保存失败。请在设置中备份。"],
  rewardStaffGranted:["One free employee joined {0}!", "В {0} принят бесплатный сотрудник!", "{0}: bir ücretsiz çalışan alındı!", "{0} 已免费招聘一名员工！"],
  rewardComputerGranted:["Computer upgraded for free in {0}!", "Компьютер в {0} улучшен бесплатно!", "{0}: bilgisayar ücretsiz yükseltildi!", "{0} 的电脑已免费升级！"],
  rewardConfirmStaff:["Watch an ad to hire one free employee in {0} ({1} → {2})?", "Посмотреть рекламу ради найма сотрудника в {0} ({1} → {2})?", "{0} odasına bir ücretsiz çalışan ({1} → {2}) almak için reklam izlemek ister misin?", "观看广告为 {0} 免费招聘一名员工（{1} → {2}）？"],
@@ -433,33 +328,6 @@ const WORDS={
  rewardComputerDetail:["{0} · computer {1} → {2} · save {3}", "{0} · компьютер {1} → {2} · экономия {3}", "{0} · bilgisayar {1} → {2} · {3} tasarruf", "{0} · 电脑 {1} → {2} · 节省 {3}"],
  rewardStaff:["Free employee", "Бесплатный сотрудник", "Ücretsiz çalışan", "免费员工"],
  rewardComputer:["Free computer upgrade", "Бесплатное улучшение компьютера", "Ücretsiz bilgisayar yükseltme", "免费电脑升级"],
- accountTagline:["Build your office and take your progress with you.", "Развивайте офис и продолжайте с любого устройства.", "Ofisini büyüt, kaldığın yerden her cihazda devam et.", "打造办公室，跨设备继续游戏。"],
- accountTitle:["Player account", "Аккаунт игрока", "Oyuncu hesabı", "玩家账号"],
- accountLogin:["Log in", "Войти", "Giriş yap", "登录"],
- accountSignup:["Sign up", "Регистрация", "Kayıt ol", "注册"],
- accountUser:["Username", "Имя пользователя", "Kullanıcı adı", "用户名"],
- accountPass:["Password", "Пароль", "Şifre", "密码"],
- accountHint:["Username: 3–24 characters (letters, numbers, _, . or -). Password: at least 8 characters. No email required.", "Имя: 3–24 символа (буквы, цифры, _, . или -). Пароль: от 8 символов. Почта не нужна.", "Kullanıcı adı: 3–24 karakter (harf, rakam, _, . veya -). Şifre: en az 8 karakter. E-posta gerekmez.", "用户名：3–24字符（字母、数字、_、.、-）。密码至少8字符。无需邮箱。"],
- accountPrivacy:["Your username, protected password and game progress are kept on the server. No email means no automatic password recovery.", "Имя, защищённый пароль и прогресс хранятся на сервере. Без почты автоматического восстановления нет.", "Kullanıcı adın, korumalı şifren ve oyun kaydın sunucuda tutulur. E-posta olmadığı için otomatik şifre kurtarma yoktur.", "用户名、受保护的密码及进度保存在服务器。没有邮箱，无法自动找回密码。"],
- accountLogout:["Log out", "Выйти", "Çıkış yap", "退出登录"],
- accountSaving:["Saving to cloud…", "Сохранение в облако…", "Buluta kaydediliyor…", "正在云端保存…"],
- accountWait:["Connecting…", "Подключение…", "Bağlanıyor…", "正在连接…"],
- accountNameError:["Use a valid 3–24 character username.", "Введите имя из 3–24 символов.", "3–24 karakterlik geçerli kullanıcı adı gir.", "请输入3–24字符的有效用户名。"],
- accountPasswordError:["Password must be 8–128 characters.", "Пароль должен содержать 8–128 символов.", "Şifre 8–128 karakter olmalı.", "密码须为8–128字符。"],
- accountTaken:["This username is already taken.", "Это имя уже занято.", "Bu kullanıcı adı alınmış.", "用户名已被占用。"],
- accountCredentials:["Incorrect username or password.", "Неверное имя или пароль.", "Kullanıcı adı veya şifre yanlış.", "用户名或密码错误。"],
- accountRate:["Too many attempts. Try again in 10 minutes.", "Слишком много попыток. Повторите через 10 минут.", "Çok fazla deneme. 10 dakika sonra tekrar dene.", "尝试次数过多，请10分钟后再试。"],
- accountService:["Account server unavailable. Try again later.", "Сервер аккаунтов недоступен. Попробуйте позже.", "Hesap sunucusu şu anda kullanılamıyor. Tekrar dene.", "账号服务不可用，请稍后重试。"],
- accountSecure:["Open the published HTTPS website to sign in.", "Откройте опубликованный HTTPS-сайт.", "Giriş için yayınlanmış HTTPS sitesini aç.", "请打开已发布的HTTPS网站登录。"],
- accountSession:["Your session ended or another session is active. Log in again.", "Сессия завершена или открыт другой сеанс. Войдите снова.", "Oturumun sona erdi veya başka bir oturum açık. Tekrar giriş yap.", "会话已结束或其他会话正在使用。请重新登录。"],
- accountConflict:["A newer save exists. Log out and log in again.", "Есть более новое сохранение. Войдите заново.", "Daha yeni bir kayıt var. Çıkış yapıp yeniden giriş yap.", "存在较新存档，请退出后重新登录。"],
- accountAutoNext:["Cloud autosave every 15 sec · next {0}", "Автосохранение каждые 15 сек · через {0}", "Buluta otomatik kayıt 15 sn · kalan {0}", "每15秒自动云保存 · 下次 {0}"],
- accountSaveFailed:["Cloud save failed. Keep this tab open and retry.", "Сохранить не удалось. Не закрывайте вкладку и повторите.", "Bulut kaydı başarısız. Sekmeyi kapatmadan tekrar dene.", "云端保存失败，请勿关闭页面并重试。"],
- accountSaveIdle:["Not yet saved to cloud.", "Ещё не сохранено в облако.", "Henüz buluta kaydedilmedi.", "尚未云端保存。"],
- accountImport:["A previous local save was found in this browser. Import it into your new account?", "В браузере найдено локальное сохранение. Перенести его в новый аккаунт?", "Bu tarayıcıda eski bir oyun kaydı var. Yeni hesabına aktarmak ister misin?", "此浏览器检测到旧存档。是否导入新账号？"],
- accountLeaveUnsaved:["Saving failed. Leave without saving recent progress?", "Не удалось сохранить. Выйти без сохранения последних изменений?", "Kayıt başarısız. Son ilerlemeyi kaydetmeden çıkmak istiyor musun?", "保存失败。是否退出并放弃最近进度？"],
- accountLoggedOut:["Logged out. Sign in to continue.", "Вы вышли. Войдите, чтобы продолжить.", "Çıkış yapıldı. Devam etmek için giriş yap.", "已退出，请登录以继续。"],
- accountBadSave:["Your saved game could not be read. It has not been overwritten.", "Сохранение не удалось прочитать. Оно не перезаписано.", "Kayıt okunamadı. Üzerine yeni kayıt yazılmadı.", "无法读取存档，未覆盖原存档。"],
 
  rewards:["Rewards", "Бонусы", "Ödüller", "奖励"],
  rewardCenter:["Reward Center", "Центр наград", "Ödül Merkezi", "奖励中心"],
@@ -517,28 +385,8 @@ const WORDS={
  audioPending:["Audio files have not been added yet.","Аудиофайлы ещё не добавлены.","Ses dosyaları henüz eklenmedi.","尚未添加音频文件。"],
  audioMusicPending:["Music file has not been added yet.","Музыка ещё не добавлена.","Müzik dosyası henüz eklenmedi.","尚未添加音乐文件。"],
  audioClickPending:["Button sound file has not been added yet.","Звуки кнопок ещё не добавлены.","Buton ses dosyası henüz eklenmedi.","尚未添加按钮音效文件。"],
- scoreTitle:["Leaderboard","Таблица лидеров","Skor tablosu","排行榜"],
- scoreDaily:["Daily","За день","Günlük","日榜"],
- scoreWeekly:["Weekly","За неделю","Haftalık","周榜"],
- scoreMonthly:["Monthly","За месяц","Aylık","月榜"],
- scoreNote:["Net earnings including saved rewards. UTC resets: daily at midnight, weekly on Monday, monthly on the 1st.","Чистый заработок с наградами. Сброс в 00:00 UTC: день — ежедневно, неделя — в понедельник, месяц — 1-го числа.","Kaydedilen ödüller dahil net kazanç. UTC 00.00: günlük her gün, haftalık pazartesi, aylık ayın 1’inde sıfırlanır.","净收入（含已保存奖励）。UTC 00:00 重置：每日、每周一、每月1日。"],
- scoreRefresh:["Refresh","Обновить","Yenile","刷新"],
- scoreRank:["Rank","Место","Sıra","排名"],
- scorePlayer:["Player","Игрок","Oyuncu","玩家"],
- scoreEarned:["Earned","Заработано","Kazanç","收入"],
- scorePrevious:["Previous page","Предыдущая страница","Önceki sayfa","上一页"],
- scoreNext:["Next page","Следующая страница","Sonraki sayfa","下一页"],
- scorePage:["Page {0} / {1} · {2} players","Стр. {0} / {1} · игроков: {2}","Sayfa {0} / {1} · {2} oyuncu","第 {0} / {1} 页 · {2} 位玩家"],
- scoreYourRank:["Your rank: #{0} · {1}","Ваше место: #{0} · {1}","Sıran: #{0} · {1}","你的排名：#{0} · {1}"],
- scoreYou:["You","Вы","Sen","你"],
- scoreLoading:["Loading rankings…","Загрузка рейтинга…","Sıralama yükleniyor…","正在载入排名…"],
- scoreError:["Could not load rankings. Try refreshing.","Не удалось загрузить рейтинг. Обновите.","Sıralama yüklenemedi. Yenilemeyi dene.","排行榜载入失败，请刷新。"],
- scoreEmpty:["No players on this page.","На этой странице нет игроков.","Bu sayfada oyuncu yok.","本页暂无玩家。"],
- scoreUpdated:["Updated {0} UTC","Обновлено {0} UTC","Son güncelleme {0} UTC","更新于 {0} UTC"],
- scoreResetAt:["Next reset: {0} 00:00 UTC","Следующий сброс: {0} 00:00 UTC","Sonraki sıfırlama: {0} 00.00 UTC","下次重置：{0} 00:00 UTC"],
- scoreSaveWarning:["Save failed; showing last saved scores.","Не удалось сохранить; показаны последние сохранённые очки.","Kayıt başarısız; son kaydedilen skorlar gösteriliyor.","保存失败；显示上次已保存的分数。"],
  settingsSave:["Settings & saves","Настройки и сохранения","Ayarlar ve kayıt","设置与存档"],
- backupInfo:["Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.","Сложный режим: учитываются расходы. Офлайн-доход составляет 30% за максимум 4 часа. Сохранения отделены от обычного режима. Скопируйте или загрузите текст сохранения, чтобы перенести прогресс.","Zor mod: işletme giderleri düşülür; çevrimdışı kazanç %30 ve en fazla 4 saattir. Kayıtlar normal moddan ayrıdır. İlerlemeni taşımak için kayıt metnini kopyala veya yükle.","困难模式：扣除运营成本。离线收益为正常收益的 30%，最多计入 4 小时。存档与普通模式独立。复制或载入存档文本即可转移进度。"],
+ backupInfo:["Your progress is saved in this browser only. Copy the save text to back it up or transfer to another device. Hard mode: operating costs are deducted; offline income is 30%, capped at 4 hours.", "Прогресс сохраняется только в этом браузере. Скопируйте текст сохранения для резервной копии или переноса. Сложный режим: учитываются расходы; офлайн-доход 30%, максимум 4 часа.", "İlerlemen yalnızca bu tarayıcıda saklanır. Yedeklemek veya başka cihaza taşımak için kayıt metnini kopyala. Zor modda işletme giderleri düşülür; çevrimdışı kazanç %30 ve en fazla 4 saattir.", "进度仅保存在当前浏览器。复制存档文本即可备份或转移。困难模式扣除运营成本；离线收益30%，最多4小时。"],
  saveText:["Game save text","Текст сохранения","Oyun kayıt metni","游戏存档文本"],
  copy:["Copy","Копировать","Kopyala","复制"],
  load:["Load","Загрузить","Yükle","载入"],
@@ -638,7 +486,7 @@ try{const stored=localStorage.getItem(LANG_KEY);if(LANGS.includes(stored))langua
 function t(key,...args){const row=WORDS[key];return (row?row[LANGS.indexOf(language)]:key).replace(/\{(\d+)\}/g,(_,n)=>String(args[Number(n)]??""))}
 window.gameTranslate=t;
 
-const W=288,H=168, SAVE_KEY="pixel-office-tycoon-hard-v1", SAVE_VERSION=2;
+const W=288,H=168, SAVE_KEY="pixel-office-tycoon-cloudflare-local-v1", SAVE_VERSION=2;
 const REWARD_SECONDS=480, BOOST_MS=15*60*1000, REWARD_COOLDOWN_MS=120*1000;
 const OFFLINE_LIMIT=4*60*60, OFFLINE_EFFICIENCY=.30, DAY_SECONDS=120, START_MONEY=25;
 const LEVEL_INCOME=[0,.75,1.7,3.9,8.3,18], MIN_STAFF=[0,1,1,2,3,4], CAPACITY=[0,2,3,4,5,6], LEVEL_COST=[180,750,2850,10000], UNLOCK_LEVEL=[0,2,2,3,3,3,4,4,4,4,5,5,5];
@@ -711,135 +559,35 @@ function canUnlock(i){return i>0&&!state.rooms[i].unlocked&&state.rooms[i-1].unl
 function unlockRequirement(i){return i>0?t("requirement",ROOM_NAMES[i-1].name,UNLOCK_LEVEL[i]):""}
 function startingIncome(i){return roomIncome(i,{unlocked:true,level:1,employees:1,computer:0,desk:0,decor:0})}
 function earnedAmount(s,seconds,multiplier=1,boostSeconds=0){const gain=totalIncome(s)*(Math.max(0,seconds)*multiplier+clamp(boostSeconds,0,Math.max(0,seconds)));s.money=Math.min(1e15,s.money+gain);s.earned=Math.min(1e15,s.earned+gain);s.elapsed=Math.min(1e10,s.elapsed+seconds);return gain}
-const AUTOSAVE_MS=15*1000;
-let scoreRebaseVersion=0,scoreSavedRebaseVersion=0;
-let storageOK=false,offlineGain=0,offlineSeconds=0,account=null,savingPromise=null,saveError=null,nextAutoAt=Infinity,lastServerSave=0;
-let state=freshState(),selected=state.selected,lastTick=Date.now(),lastAuto=Date.now();
+let storageOK=true, offlineGain=0, offlineSeconds=0, invalidSave=false;
+function load(){
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(raw){
+   const s=normalize(JSON.parse(raw));
+   if(s){offlineSeconds=clamp((Date.now()-s.savedAt)/1000,0,OFFLINE_LIMIT);offlineGain=earnedAmount(s,offlineSeconds,OFFLINE_EFFICIENCY);s.savedAt=Date.now();return s;}
+   invalidSave=true;
+  }
+ }catch(e){if(e instanceof SyntaxError)invalidSave=true;else storageOK=false;}
+ return freshState();
+}
+let state=load(), selected=state.selected, lastTick=Date.now(), lastAuto=Date.now();
 let backgroundMode=!!document.hidden,backgroundCredited=0;
 let adPaused=false,adReady=false,rewardRequest=null,rewardNote="rewardReady",rewardNoteArgs=[];
-let authMode="login",authBusy=false,authMessage="",adInitialized=false;
-const API="/api/account";
-const errorWords={name:"accountNameError",password:"accountPasswordError",taken:"accountTaken",credentials:"accountCredentials",rate:"accountRate",session:"accountSession",conflict:"accountConflict",secure:"accountSecure",service:"accountService",progress:"accountBadSave"};
-function apiError(code){const error=new Error(code);error.code=code;return error}
-async function apiCall(op,body={},keepalive=false){
- if(location.protocol!=="https:"&&!["localhost","127.0.0.1","[::1]"].includes(location.hostname))throw apiError("secure");
- let response;
- try{response=await fetch(API,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({op,...body}),keepalive,cache:"no-store",signal:keepalive?undefined:AbortSignal.timeout(15000)});}
- catch(e){throw apiError("service")}
- let data;try{data=await response.json()}catch(e){throw apiError("service")}
- if(!response.ok)throw apiError(data?.error||"service");
- return data;
+function saveGame(manual=false){
+ settleTime();state.selected=selected;state.savedAt=Date.now();state.income=totalIncome();state.employeeCount=totalStaff();state.unlockedRooms=state.rooms.filter(r=>r.unlocked).length;lastAuto=Date.now();
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(state));storageOK=true;lastAuto=Date.now();
+  $("saveStatus").textContent=t("savedAt",("0"+new Date().getHours()).slice(-2)+":"+("0"+new Date().getMinutes()).slice(-2));
+  if(manual)toast(t("saved"));return true;
+ }catch(e){storageOK=false;$("saveStatus").textContent=t("saveUnavailable");if(manual)toast(t("saveFailed"),true);return false;}
 }
 function snapshotState(){
  settleTime();return {...state,selected,savedAt:Date.now(),income:totalIncome(),employeeCount:totalStaff(),unlockedRooms:state.rooms.filter(r=>r.unlocked).length};
 }
-function updateCloudUI(){
- if(!account)return;
- const status=$("saveStatus"),info=$("cloudInfo"),stamp=new Date(lastServerSave);
- let label;
- if(savingPromise)label=t("accountSaving");
- else if(saveError)label=t(errorWords[saveError]||"accountSaveFailed");
- else if(lastServerSave)label=t("savedAt",("0"+stamp.getHours()).slice(-2)+":"+("0"+stamp.getMinutes()).slice(-2));
- else label=t("accountSaveIdle");
- status.textContent=label;
- $("accountName").textContent=account.name;
- $("saveBtn").disabled=!!savingPromise;
- const next=Number.isFinite(nextAutoAt)?rewardClock(nextAutoAt-Date.now()):"—";
- info.textContent=label+" · "+t("accountAutoNext",next);
-}
-async function saveGame(manual=false,force=false,keepalive=false){
- // Internal game updates do not perform network writes. Explicit actions and the
- // 15-second foreground schedule sends a snapshot, and pagehide is a best-effort save.
- if(!account||(!manual&&!force))return false;
- if(account.stale){if(manual)toast(t(errorWords[saveError]||"accountSession"),true);return false}
- while(savingPromise){const pending=savingPromise;if(!manual)return pending;await pending;if(!account||account.stale)return false;}
- const current=account,snapshot=snapshotState(),rebaseVersion=scoreRebaseVersion;
- nextAutoAt=Date.now()+AUTOSAVE_MS;
- const pending=(async()=>{
-  try{
-   const data=await apiCall("save",{session:current.session,revision:current.revision,progress:snapshot,scoreMode:rebaseVersion===scoreSavedRebaseVersion?"normal":"rebase"},keepalive);
-   if(account!==current)return false;
-   current.revision=data.revision;scoreSavedRebaseVersion=Math.max(scoreSavedRebaseVersion,rebaseVersion);lastServerSave=data.savedAt;state.savedAt=data.savedAt;
-   storageOK=true;saveError=null;lastAuto=Date.now();nextAutoAt=lastAuto+AUTOSAVE_MS;
-   if(manual)toast(t("saved"));
-   return true;
-  }catch(e){
-   if(account!==current)return false;
-   storageOK=false;saveError=e.code||"service";
-   if(["session","conflict"].includes(saveError)){current.stale=true;nextAutoAt=Infinity;}
-   else nextAutoAt=Date.now()+30000;
-   if(manual||current.stale)toast(t(errorWords[saveError]||"accountSaveFailed"),true);
-   return false;
-  }
- })();
- savingPromise=pending;updateCloudUI();
- const success=await pending;if(savingPromise===pending)savingPromise=null;updateCloudUI();return success;
-}
-function refreshAuthUI(){
- $("tabLogin").setAttribute("aria-selected",String(authMode==="login"));
- $("tabSignup").setAttribute("aria-selected",String(authMode==="signup"));
- $("authSubmit").setAttribute("data-i18n",authMode==="login"?"accountLogin":"accountSignup");
- $("authSubmit").textContent=t(authBusy?"accountWait":authMode==="login"?"accountLogin":"accountSignup");
- $("authPassword").autocomplete=authMode==="login"?"current-password":"new-password";
- $("authLanguage").value=language;
- $("authStatus").textContent=authMessage?t(authMessage):"";
-}
-function changeAuthMode(mode){if(authBusy)return;authMode=mode;authMessage="";$("authPassword").value="";refreshAuthUI();}
-function enterAccount(data){
- let restored=data.progress?normalize(data.progress):freshState();
- if(!restored)throw apiError("progress");
- offlineSeconds=0;offlineGain=0;
- if(data.progress){
-  restored.savedAt=Number.isFinite(data.savedAt)?Math.min(Date.now(),data.savedAt):restored.savedAt;
-  offlineSeconds=clamp((Date.now()-restored.savedAt)/1000,0,OFFLINE_LIMIT);
-  offlineGain=earnedAmount(restored,offlineSeconds,OFFLINE_EFFICIENCY);
- } else if(data.fresh){
-  try{
-   const old=localStorage.getItem(SAVE_KEY),legacy=old&&normalize(JSON.parse(old));
-   if(legacy&&window.confirm(t("accountImport"))){
-    restored=legacy;offlineSeconds=clamp((Date.now()-legacy.savedAt)/1000,0,OFFLINE_LIMIT);
-    offlineGain=earnedAmount(restored,offlineSeconds,OFFLINE_EFFICIENCY);
-   }
-  }catch(e){}
- }
- scoreRebaseVersion=scoreSavedRebaseVersion=0;account={name:data.name,session:data.session,revision:data.revision,stale:false};state=restored;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();nextAutoAt=lastAuto+AUTOSAVE_MS;lastServerSave=data.savedAt||0;
- storageOK=!!lastServerSave;saveError=null;backgroundMode=!!document.hidden;backgroundCredited=0;
- adPaused=false;rewardRequest=null;rewardNote="rewardReady";rewardNoteArgs=[];$("rewardConfirm").hidden=true;
- $("accountScreen").hidden=true;$("app").hidden=false;$("app").inert=false;document.documentElement.classList.add("account-active");
- updateViewport();showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);updateCloudUI();
- if(!adInitialized){adInitialized=true;try{window.adConfig({preloadAdBreaks:"on",sound:"off",onReady:()=>{adReady=true;}});}catch(e){}}
- if(offlineSeconds>=10&&offlineGain>0)toast(t("welcome",moneyFmt(offlineGain)));
- // Initial new-account snapshot preserves an explicitly imported local save.
- if(!data.progress)void saveGame(false,true);
-}
-async function submitAuth(event){
- event.preventDefault();if(authBusy||account)return;
- authBusy=true;authMessage="accountWait";$("authSubmit").disabled=true;$("tabLogin").disabled=true;$("tabSignup").disabled=true;refreshAuthUI();
- const name=$("authName").value,password=$("authPassword").value;
- try{const data=await apiCall(authMode,{name,password});$("authPassword").value="";enterAccount(data);}
- catch(e){authMessage=errorWords[e.code]||"accountService";}
- finally{authBusy=false;$("authSubmit").disabled=false;$("tabLogin").disabled=false;$("tabSignup").disabled=false;if(account)authMessage="";refreshAuthUI();}
-}
-async function logoutAccount(){
- if(!account||adPaused)return;
- const current=account;const btn=$("logoutBtn");btn.disabled=true;
- try{
-  const saved=await saveGame(true,true);
-  if(!saved&&!window.confirm(t("accountLeaveUnsaved")))return;
-  try{await apiCall("logout",{session:current.session});}catch(e){
-   if(saved){toast(t("accountService"),true);return;}
-   // Player explicitly agreed to leave unsaved; discard this page's session tag.
-  }
-  if(account!==current)return;
-  account=null;state=freshState();selected=0;lastTick=Date.now();nextAutoAt=Infinity;lastServerSave=0;storageOK=false;saveError=null;
-  closeDialog("backupDialog");$("backupText").value="";$("toasts").textContent="";$("app").inert=true;$("app").hidden=true;
-  document.documentElement.classList.remove("account-active");$("accountScreen").hidden=false;
-  $("authPassword").value="";authMode="login";authMessage="accountLoggedOut";refreshAuthUI();$("authName").focus();
- }finally{btn.disabled=false;}
-}
 function settleTime(){
  const now=Date.now(),start=lastTick,dt=Math.max(0,(now-start)/1000);lastTick=now;
- if(dt<=0||adPaused||!account)return;
+ if(dt<=0||adPaused)return;
  if(backgroundMode){const credited=Math.min(dt,Math.max(0,OFFLINE_LIMIT-backgroundCredited));if(credited>0){earnedAmount(state,credited,OFFLINE_EFFICIENCY);backgroundCredited+=credited;}}
  else if(dt>60){earnedAmount(state,Math.min(dt,OFFLINE_LIMIT),OFFLINE_EFFICIENCY);}
  else earnedAmount(state,dt,1,Math.max(0,Math.min(now,state.boostUntil)-start)/1000);
@@ -940,7 +688,7 @@ function applyLanguage(){
  Object.keys(UPGRADE_TYPES).forEach(k=>{UPGRADE_TYPES[k].name=t(k);});
  UPGRADE_TYPES.computer.description=t("faster");UPGRADE_TYPES.desk.description=t("comfort");UPGRADE_TYPES.decor.description=t("prettier");
  $("liveStatus").textContent=t("running");
- refreshAuthUI();updateCloudUI();
+
 }
 function setLanguage(code){
  if(!LANGS.includes(code))return;
@@ -1001,7 +749,7 @@ function renderPanel(){
 }
 function updateUI(){
  const rate=totalIncome()*(state.boostUntil>Date.now()?2:1),r=state.rooms[selected];
- updateRewardUI();updateCloudUI();
+ updateRewardUI();
  $("money").textContent=cashLabel(state.money);$("money").title=moneyFmt(state.money);
  $("income").textContent="+"+(rate<100?rateValue(rate):cashLabel(rate));$("income").title=t("net")+": "+rateFmt(rate)+" · "+t("expenses")+": "+rateFmt(totalExpenses());$("employees").textContent=totalStaff();
  $("rooms").textContent=state.rooms.filter(r=>r.unlocked).length+"/13";$("navCount").textContent=$("rooms").textContent;$("officeLevel").textContent=totalLevels()+"/65";
@@ -1312,11 +1060,11 @@ function floatIncome(){
  });
 }
 function frame(now){
- if(adPaused||!account){requestAnimationFrame(frame);return;}
+ if(adPaused){requestAnimationFrame(frame);return;}
  if(now-lastUI>=250){settleTime();updateUI();lastUI=now;}
  if(now-lastDraw>=(reduced.matches?1000:mobileMedia.matches?180:115)){drawAll(reduced.matches?0:now/1000,true);lastDraw=now;}
  if(now-lastFloat>=1900){floatIncome();lastFloat=now;}
- if(!document.hidden&&Date.now()>=nextAutoAt&&!savingPromise)void saveGame(false,true);
+ if(!document.hidden&&Date.now()-lastAuto>=5000)saveGame();
  requestAnimationFrame(frame);
 }
 function openDialog(id){
@@ -1343,7 +1091,7 @@ function roomReward(kind,i=selected){
  if(r.employees>=CAPACITY[r.level])return {eligible:false,key:"rewardStaffMax"};
  return {eligible:true,room:i,from:r.employees,to:r.employees+1,cost:hireCost(i)};
 }
-function rewardLocked(){return !account||account.stale||!!rewardRequest||Date.now()<state.rewardCooldownUntil;}
+function rewardLocked(){return !!rewardRequest||Date.now()<state.rewardCooldownUntil;}
 
 function setRewardNote(key,...args){rewardNote=key;rewardNoteArgs=args;updateRewardUI();}
 function updateRewardUI(){
@@ -1406,17 +1154,11 @@ function finishReward(req,key,...args){
  $("rewardConfirm").hidden=true;resumeAfterReward();
  setRewardNote(key,...args);
  if(req.started||req.granted)toast(t(key,...args),!req.granted);
- if(req.granted)void persistReward(req.owner);
+ if(req.granted&&!saveGame())toast(t("rewardSavePending"),true);
 }
 function cancelRewardPrompt(){
  const req=rewardRequest;
  if(req&&!req.started)finishReward(req,"rewardReady");
-}
-async function persistReward(owner){
- const pending=savingPromise;
- if(pending)await pending;
- if(account!==owner)return;
- if(!await saveGame(false,true))toast(t("rewardSavePending"),true);
 }
 function beginReward(kind){
  if(!["cash","boost","computer","staff"].includes(kind)||rewardLocked()||(kind==="boost"&&Date.now()<state.boostUntil))return;
@@ -1425,7 +1167,7 @@ function beginReward(kind){
  if(offer&&!offer.eligible)return;
  if(!adReady){setRewardNote("rewardWaiting");return;}
  settleTime();
- const req={kind,offer,cash:cashReward(),owner:account,started:false,showing:false,granted:false,show:null,timeout:null};
+ const req={kind,offer,cash:cashReward(),started:false,showing:false,granted:false,show:null,timeout:null};
  rewardRequest=req;setRewardNote("rewardChecking");
  req.timeout=setTimeout(()=>finishReward(req,"rewardNoAd"),6000);
  try{
@@ -1444,7 +1186,7 @@ function beginReward(kind){
     clearTimeout(req.timeout);settleTime();req.showing=true;adPaused=true;$("app").inert=true;syncOfficeAudio();
    },
    adViewed(){
-    if(rewardRequest!==req||account!==req.owner||!req.started||!req.showing||req.granted||req.dismissed)return;
+    if(rewardRequest!==req||!req.started||!req.showing||req.granted||req.dismissed)return;
     req.granted=true;
     if(req.kind==="cash"){state.money=Math.min(1e15,state.money+req.cash);state.earned=Math.min(1e15,state.earned+req.cash);}
     else if(req.kind==="boost")state.boostUntil=Date.now()+BOOST_MS;
@@ -1478,7 +1220,7 @@ $("computerRewardBtn").onclick=()=>beginReward("computer");
 $("staffRewardBtn").onclick=()=>beginReward("staff");
 $("cancelReward").onclick=cancelRewardPrompt;
 $("confirmReward").onclick=()=>{
- const req=rewardRequest;if(!req||req.started||!req.show||account!==req.owner||account.stale)return;
+ const req=rewardRequest;if(!req||req.started||!req.show)return;
  if(req.offer){const now=roomReward(req.kind,req.offer.room);if(!now.eligible||now.from!==req.offer.from){finishReward(req,"rewardNoAd");return;}}
  settleTime();req.started=true;adPaused=true;$("app").inert=true;syncOfficeAudio();
  $("rewardConfirm").hidden=true;closeDialog("rewardDialog");
@@ -1491,8 +1233,8 @@ function importBackup(raw){
  let imported;try{imported=normalize(JSON.parse(raw));}catch(e){return false;}
  if(!imported)return false;
  const seconds=clamp((Date.now()-imported.savedAt)/1000,0,OFFLINE_LIMIT);
- earnedAmount(imported,seconds,OFFLINE_EFFICIENCY);scoreRebaseVersion++;state=imported;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;
- showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);void saveGame(true,true);return true;
+ earnedAmount(imported,seconds,OFFLINE_EFFICIENCY);state=imported;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;
+ showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);saveGame(true);return true;
 }
 $("languageBtn").onclick=()=>openDialog("languageDialog");
 $("closeLanguage").onclick=()=>closeDialog("languageDialog");
@@ -1507,26 +1249,21 @@ $("copyBackup").onclick=()=>{
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(field.value).then(()=>toast(t("backupCopied"))).catch(()=>toast(t("copySelected")));
  else toast(t("copySelected"));
 };
-$("loadBackup").onclick=async()=>{
+$("loadBackup").onclick=()=>{
  const raw=$("backupText").value;
  let parsed;try{parsed=normalize(JSON.parse(raw))}catch(e){}
  if(!parsed){toast(t("invalidBackup"),true);return;}
  if(!window.confirm(t("replaceConfirm")))return;
- const owner=account;$("loadBackup").disabled=true;
- try{await saveGame(true,true);if(account!==owner||!owner)return;
- if(importBackup(raw)){closeDialog("backupDialog");toast(t("backupLoaded"));}}finally{$("loadBackup").disabled=false;}
+ if(importBackup(raw)){closeDialog("backupDialog");toast(t("backupLoaded"));}
 };
 $("resetBtn").onclick=()=>{closeDialog("backupDialog");openDialog("resetDialog");};
 $("cancelReset").onclick=()=>closeDialog("resetDialog");
-$("confirmReset").onclick=async()=>{
- const owner=account;$("confirmReset").disabled=true;
- try{await saveGame(true,true);if(account!==owner||!owner)return;
- closeDialog("resetDialog");scoreRebaseVersion++;state=freshState();selected=0;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);void saveGame(true,true);toast(t("newOffice"));}finally{$("confirmReset").disabled=false;}
+$("confirmReset").onclick=()=>{
+ closeDialog("resetDialog");state=freshState();selected=0;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);saveGame();toast(t("newOffice"));
 };
-window.addEventListener("pagehide",()=>{if(account&&!adPaused&&!savingPromise)void saveGame(false,true,true);});
-window.addEventListener("pageshow",()=>{if(account){settleTime();updateUI();drawAll(performance.now()/1000);}});
+window.addEventListener("pagehide",()=>saveGame());
+window.addEventListener("pageshow",()=>{settleTime();updateUI();drawAll(performance.now()/1000);});
 document.addEventListener("visibilitychange",()=>{
- if(!account)return;
  settleTime();
  if(document.hidden&&!backgroundMode){backgroundMode=true;backgroundCredited=0;saveGame();}
  else if(!document.hidden&&backgroundMode){backgroundMode=false;backgroundCredited=0;updateUI();drawAll(performance.now()/1000);saveGame();}
@@ -1534,84 +1271,6 @@ document.addEventListener("visibilitychange",()=>{
 if(typeof window.addEventListener==="function"){window.addEventListener("resize",updateViewport);window.addEventListener("orientationchange",updateViewport);}
 if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener("resize",updateViewport);
 if(typeof window.innerHeight==="number")updateViewport();
-$("tabLogin").onclick=()=>changeAuthMode("login");
-$("tabSignup").onclick=()=>changeAuthMode("signup");
-$("authForm").addEventListener("submit",submitAuth);
-$("authLanguage").onchange=()=>{const code=$("authLanguage").value;if(LANGS.includes(code)){language=code;try{localStorage.setItem(LANG_KEY,code)}catch(e){}applyLanguage();}};
-$("logoutBtn").onclick=logoutAccount;
-
-// Shared, authenticated leaderboard. The server owns the period and rank.
-let leaderboardPeriod="daily",leaderboardPage=0,leaderboardTotal=0,leaderboardRequest=0,leaderboardBusy=false,leaderboardRefreshAt=0;
-const scoreDialog=$("leaderboardDialog"),scoreButtons=[...scoreDialog.querySelectorAll("[data-score-period]")];
-function updateScorePager(busy=false){
- const pages=Math.max(1,Math.ceil(leaderboardTotal/25));
- $("scorePage").textContent=t("scorePage",leaderboardPage+1,pages,leaderboardTotal.toLocaleString());
- $("scorePrev").disabled=busy||leaderboardPage===0;
- $("scoreNext").disabled=busy||leaderboardPage+1>=pages;
- $("refreshScore").disabled=busy;
-}
-function renderScores(board,preserveScroll=false,saveFailed=false){
- const position=$("scoreScroll").scrollTop;
- const list=$("scoreRows");list.replaceChildren();
- for(const entry of board.rows){
-  const row=document.createElement("tr");
-  if(entry.mine)row.classList.add("score-mine");
-  if(entry.rank===1)row.classList.add("rank-first");else if(entry.rank===2)row.classList.add("rank-second");else if(entry.rank===3)row.classList.add("rank-third");
-  const rank=document.createElement("td"),name=document.createElement("td"),amount=document.createElement("td");
-  rank.textContent="#"+entry.rank;name.textContent=entry.name;amount.textContent=moneyFmt(entry.earned);
-  if(entry.mine){const you=document.createElement("span");you.className="score-you";you.textContent=t("scoreYou");name.append(you);}
-  row.append(rank,name,amount);list.append(row);
- }
- leaderboardTotal=board.total;leaderboardPage=board.page;
- $("scoreMine").textContent=board.me?t("scoreYourRank",board.me.rank,moneyFmt(board.me.earned)):"—";
- const date=new Date(board.updatedAt);
- $("scoreResetAt").textContent=board.periodEnd?t("scoreResetAt",board.periodEnd):"";
- $("scoreStatus").textContent=saveFailed?t("scoreSaveWarning"):board.rows.length?t("scoreUpdated",date.toISOString().slice(11,19)):t("scoreEmpty");
- $("scoreScroll").scrollTop=preserveScroll?position:0;
-}
-async function loadLeaderboard(period=leaderboardPeriod,page=0,saveFirst=false,automatic=false){
- if(!account||!scoreDialog.hasAttribute("open")||(automatic&&leaderboardBusy))return;
- const owner=account,request=++leaderboardRequest;
- const preserve=period===leaderboardPeriod&&page===leaderboardPage&&$("scoreRows").children.length>0;
- leaderboardPeriod=period;leaderboardPage=page;leaderboardBusy=true;
- scoreButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.scorePeriod===period)));
- if(!preserve){$("scoreStatus").textContent=t("scoreLoading");$("scoreRows").replaceChildren();$("scoreMine").textContent="—";$("scoreResetAt").textContent="";}
- updateScorePager(true);
- const current=()=>request===leaderboardRequest&&account===owner&&scoreDialog.hasAttribute("open");
- let saveFailed=false;
- try{
-  if(saveFirst&&(!automatic||Date.now()-lastServerSave>=AUTOSAVE_MS||savingPromise))saveFailed=!(await saveGame(false,true));
-  if(!current())return;
-  const result=await apiCall("leaderboard",{session:owner.session,period,page});
-  if(!current())return;
-  if(page>0&&page>=Math.max(1,Math.ceil(result.total/25))){void loadLeaderboard(period,Math.max(0,Math.ceil(result.total/25)-1));return;}
-  renderScores(result,preserve,saveFailed||!!saveError);
- }catch(e){
-  if(!current())return;
-  $("scoreStatus").textContent=t(e.code==="session"?"accountSession":saveFailed?"scoreSaveWarning":"scoreError");
- }finally{
-  if(current()){leaderboardBusy=false;leaderboardRefreshAt=Date.now();updateScorePager();}
- }
-}
-$("scoreBtn").onclick=()=>{openDialog("leaderboardDialog");void loadLeaderboard("daily",0,true);};
-function cancelLeaderboard(){leaderboardRequest++;leaderboardBusy=false;leaderboardRefreshAt=0;}
-$("closeScore").onclick=()=>{cancelLeaderboard();closeDialog("leaderboardDialog");};
-scoreDialog.addEventListener("close",cancelLeaderboard);
-scoreDialog.addEventListener("cancel",cancelLeaderboard);
-scoreButtons.forEach(button=>button.onclick=()=>{void loadLeaderboard(button.dataset.scorePeriod,0);});
-$("refreshScore").onclick=()=>{void loadLeaderboard(leaderboardPeriod,leaderboardPage,true);};
-$("scorePrev").onclick=()=>{if(leaderboardPage>0)void loadLeaderboard(leaderboardPeriod,leaderboardPage-1);};
-$("scoreNext").onclick=()=>{if((leaderboardPage+1)*25<leaderboardTotal)void loadLeaderboard(leaderboardPeriod,leaderboardPage+1);};
-
-
-setInterval(()=>{
- if(account&&!adPaused&&!document.hidden&&scoreDialog.hasAttribute("open")&&!leaderboardBusy&&Date.now()-leaderboardRefreshAt>=AUTOSAVE_MS)
-  void loadLeaderboard(leaderboardPeriod,leaderboardPage,true,true);
-},1000);
-document.addEventListener("visibilitychange",()=>{
- if(account&&!document.hidden&&scoreDialog.hasAttribute("open")&&!leaderboardBusy)void loadLeaderboard(leaderboardPeriod,leaderboardPage,true,true);
-});
-
 // Device-local preferences, independent of game save. Add authorized audio paths when files are supplied.
 const officeAudioSources={music:"./audio/music.mp3",click:"./audio/click.mp3"};
 const AUDIO_PREF_KEY="pixel-office-audio-v1";
@@ -1642,7 +1301,7 @@ function refreshAudioControls(){
  const key=missingMusic&&missingClick?"audioPending":missingMusic?"audioMusicPending":"audioClickPending";
  note.setAttribute("data-i18n",key);note.textContent=t(key);
 }
-function mayPlayOfficeAudio(){return !!account&&!adPaused&&!document.hidden&&soundUnlocked&&!audioPrefs.muted;}
+function mayPlayOfficeAudio(){return !adPaused&&!document.hidden&&soundUnlocked&&!audioPrefs.muted;}
 function syncOfficeAudio(){
  if(officeMusic){
   officeMusic.volume=audioPrefs.musicVolume/100;
@@ -1679,7 +1338,12 @@ new MutationObserver(syncOfficeAudio).observe($("app"),{attributes:true,attribut
 refreshAudioControls();
 
 buildCards();applyLanguage();renderBrand();renderPanel();updateUI();drawAll(0);
-$("bootError").hidden=true;$("liveStatus").textContent=t("running");document.documentElement.classList.add("game-ready");refreshAuthUI();requestAnimationFrame(frame);
+if(invalidSave)toast(t("invalidSave"),true);
+if(!storageOK)toast(t("storageBlocked"),true);
+if(offlineSeconds>=10&&offlineGain>0)toast(t("welcome",moneyFmt(offlineGain)));
+saveGame();$("bootError").hidden=true;$("liveStatus").textContent=t("running");document.documentElement.classList.add("game-ready");
+try{window.adConfig({preloadAdBreaks:"on",sound:"off",onReady:()=>{adReady=true;}});}catch(e){}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
