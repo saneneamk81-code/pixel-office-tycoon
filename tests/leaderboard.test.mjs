@@ -71,3 +71,45 @@ test('leaderboard: authenticated UTC periods, saved earnings, atomic conflicts, 
   assert.equal(p1.rows[0].earned,0);
  }finally{await client.pool.end();await db.stop();}
 });
+
+test('UTC midnight resets daily, Monday weekly and first-of-month monthly independently',async()=>{
+ const db=new NetlifyDB({logger:()=>{}});
+ const connectionString=await db.start();
+ await db.applyMigrations(new URL('../netlify/database/migrations',import.meta.url).pathname);
+ const client=getDatabase({connectionString});
+ // Local integration test clock, never used by production.
+ let now='2026-05-31T23:59:50Z';
+ const clocked={sql(strings,...params){
+  const replace=s=>s.replaceAll('NOW()',`TIMESTAMPTZ '${now}'`);
+  const parts=strings.map(replace);
+  Object.defineProperty(parts,'raw',{value:strings.raw.map(replace)});
+  return client.sql(parts,...params);
+ }};
+ const repo=postgresRepo(clocked);
+ try{
+  await db.query("INSERT INTO pixel_accounts(username_key,display_name,password_hash,session_hash,session_tag,session_expires_at,progress,saved_at) VALUES('boundary','Boundary','test','hash','tag','2026-07-01T00:00:00Z',$1::jsonb,'2026-05-31T23:59:50Z')",[JSON.stringify(progress(0))]);
+  for(const [day,amount] of [['2026-05-24',20],['2026-05-30',30],['2026-05-31',40]])await db.query("INSERT INTO pixel_leaderboard_daily VALUES('boundary',$1::date,$2)",[day,amount]);
+  const scores=async()=>Promise.all(['daily','weekly','monthly'].map(p=>repo.leaderboard('hash','tag',p,0)));
+  let results=await scores();
+  assert.deepEqual(results.map(r=>r.me.earned),[40,70,90]);
+  assert.deepEqual(results.map(r=>r.periodEnd),['2026-06-01','2026-06-01','2026-06-01']);
+  now='2026-06-01T00:00:00Z';
+  results=await scores();
+  assert.deepEqual(results.map(r=>r.me.earned),[0,0,0]);
+  assert.deepEqual(results.map(r=>r.periodEnd),['2026-06-02','2026-06-08','2026-07-01']);
+  now='2026-06-01T00:00:10Z';
+  assert.ok(await repo.save('hash','tag',0,progress(12)));
+  results=await scores();
+  assert.deepEqual(results.map(r=>r.me.earned),[6,6,6]);
+  const [prior]=await client.sql`SELECT earned FROM pixel_leaderboard_daily WHERE username_key='boundary' AND score_day='2026-05-31'`;
+  assert.equal(Number(prior.earned),46);
+  now='2026-06-02T00:00:00Z';
+  assert.deepEqual((await scores()).map(r=>r.me.earned),[0,6,6]);
+  now='2026-06-08T00:00:00Z';
+  assert.deepEqual((await scores()).map(r=>r.me.earned),[0,0,6]);
+  now='2026-07-01T00:00:00Z';
+  // Keep the test viewer logged in across this simulated boundary.
+  await db.query("UPDATE pixel_accounts SET session_expires_at='2026-07-02T00:00:00Z' WHERE username_key='boundary'");
+  assert.deepEqual((await scores()).map(r=>r.me.earned),[0,0,0]);
+ }finally{await client.pool.end();await db.stop();}
+});
