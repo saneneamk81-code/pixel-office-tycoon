@@ -236,6 +236,8 @@ html:not(.account-active) #app{display:none!important}
  #authStatus{min-height:20px}
 }
 @media(max-height:520px) and (min-width:651px){#accountScreen{place-items:start center;padding:10px}.account-cover,.account-panel{padding:16px}}
+
+.audio-settings{padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:6px;background:#142032;display:grid;gap:9px}.audio-settings h3{margin:0;color:var(--gold);font-size:14px}.audio-control{display:flex;align-items:center;justify-content:space-between;gap:8px}.audio-switch{display:flex;align-items:center;gap:8px;font-size:13px;min-height:24px;cursor:pointer}.audio-settings input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--cyan);flex-shrink:0}.audio-range{width:100%;margin:0;min-height:26px;accent-color:var(--gold)}.audio-settings output{font:12px var(--mono);color:var(--cyan)}.audio-settings p{margin:0;color:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
@@ -342,7 +344,13 @@ html:not(.account-active) #app{display:none!important}
 <button class="btn" type="button" id="lang-tr" data-language="tr" lang="tr" aria-pressed="false"><span>Türkçe</span><small>TR</small></button>
 <button class="btn" type="button" id="lang-zh" data-language="zh" lang="zh-Hans" aria-pressed="false"><span>简体中文</span><small>中文</small></button>
 </div><div class="actions"><button type="button" class="btn" id="closeLanguage" data-i18n="close">Close</button></div></dialog>
-<dialog id="backupDialog"><h2 data-i18n="settingsSave">Settings &amp; saves</h2><div id="accountInfo"><span data-i18n="accountUser">Username</span>: <strong id="accountName"></strong><p id="cloudInfo" aria-live="polite"></p><button class="btn" id="logoutBtn" data-i18n="accountLogout">Log out</button></div><p data-i18n="backupInfo">Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.</p><textarea id="backupText" data-i18n-aria="saveText" aria-label="Game save text" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button class="btn" id="copyBackup" data-i18n="copy">Copy</button><button class="btn green" id="loadBackup" data-i18n="load">Load</button><button class="btn" id="closeBackup" data-i18n="close">Close</button></div><button class="btn danger" id="resetBtn" data-i18n="resetGame">Reset game</button></dialog>
+<dialog id="backupDialog"><h2 data-i18n="settingsSave">Settings &amp; saves</h2><section class="audio-settings" aria-labelledby="audioSettingsHeading"><h3 id="audioSettingsHeading" data-i18n="audioSettings">Audio</h3>
+<label class="audio-switch"><input id="audioMute" type="checkbox"><span data-i18n="audioMuteAll">Mute all sounds</span></label>
+<div class="audio-control"><label class="audio-switch"><input id="musicEnabled" type="checkbox"><span data-i18n="audioMusic">Background music</span></label><output id="musicVolumeText" for="musicVolume">25%</output></div>
+<input class="audio-range" id="musicVolume" type="range" min="0" max="100" value="25" data-i18n-aria="audioMusicVolume" aria-label="Music volume">
+<div class="audio-control"><label class="audio-switch"><input id="clickEnabled" type="checkbox"><span data-i18n="audioEffects">Button sounds</span></label><output id="clickVolumeText" for="clickVolume">15%</output></div>
+<input class="audio-range" id="clickVolume" type="range" min="0" max="100" value="15" data-i18n-aria="audioEffectsVolume" aria-label="Button sound volume">
+<p id="audioAssetNote" data-i18n="audioPending">Audio files have not been added yet.</p></section><div id="accountInfo"><span data-i18n="accountUser">Username</span>: <strong id="accountName"></strong><p id="cloudInfo" aria-live="polite"></p><button class="btn" id="logoutBtn" data-i18n="accountLogout">Log out</button></div><p data-i18n="backupInfo">Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.</p><textarea id="backupText" data-i18n-aria="saveText" aria-label="Game save text" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button class="btn" id="copyBackup" data-i18n="copy">Copy</button><button class="btn green" id="loadBackup" data-i18n="load">Load</button><button class="btn" id="closeBackup" data-i18n="close">Close</button></div><button class="btn danger" id="resetBtn" data-i18n="resetGame">Reset game</button></dialog>
 <dialog id="resetDialog"><h2 data-i18n="resetQuestion">Reset game?</h2><p data-i18n="resetInfo">Money, staff, rooms and all upgrades will be deleted. This cannot be undone.</p><div class="actions"><button class="btn" id="cancelReset" data-i18n="cancel" autofocus>Cancel</button><button class="btn reset-confirm" id="confirmReset" data-i18n="reset">Reset</button></div></dialog>
 <script>
 (function(){
@@ -437,6 +445,15 @@ const WORDS={
  error:["Error","Ошибка","Hata","错误"],
  unknownError:["Unknown error","Неизвестная ошибка","Bilinmeyen hata","未知错误"],
  bootErrorDetail:["Game startup error: {0}. Reload the page in your browser.","Ошибка запуска игры: {0}. Обновите страницу в браузере.","Oyun başlatma hatası: {0}. Sayfayı tarayıcıda yeniden yükle.","游戏启动错误：{0}。请在浏览器中刷新页面。"],
+ audioSettings:["Audio","Звук","Ses","音频"],
+ audioMuteAll:["Mute all sounds","Отключить весь звук","Tüm sesleri kapat","关闭所有声音"],
+ audioMusic:["Background music","Фоновая музыка","Arka plan müziği","背景音乐"],
+ audioEffects:["Button sounds","Звуки кнопок","Buton sesleri","按钮音效"],
+ audioMusicVolume:["Music volume","Громкость музыки","Müzik ses seviyesi","音乐音量"],
+ audioEffectsVolume:["Button sound volume","Громкость кнопок","Buton ses seviyesi","按钮音量"],
+ audioPending:["Audio files have not been added yet.","Аудиофайлы ещё не добавлены.","Ses dosyaları henüz eklenmedi.","尚未添加音频文件。"],
+ audioMusicPending:["Music file has not been added yet.","Музыка ещё не добавлена.","Müzik dosyası henüz eklenmedi.","尚未添加音乐文件。"],
+ audioClickPending:["Button sound file has not been added yet.","Звуки кнопок ещё не добавлены.","Buton ses dosyası henüz eklenmedi.","尚未添加按钮音效文件。"],
  settingsSave:["Settings & saves","Настройки и сохранения","Ayarlar ve kayıt","设置与存档"],
  backupInfo:["Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.","Сложный режим: учитываются расходы. Офлайн-доход составляет 30% за максимум 4 часа. Сохранения отделены от обычного режима. Скопируйте или загрузите текст сохранения, чтобы перенести прогресс.","Zor mod: işletme giderleri düşülür; çevrimdışı kazanç %30 ve en fazla 4 saattir. Kayıtlar normal moddan ayrıdır. İlerlemeni taşımak için kayıt metnini kopyala veya yükle.","困难模式：扣除运营成本。离线收益为正常收益的 30%，最多计入 4 小时。存档与普通模式独立。复制或载入存档文本即可转移进度。"],
  saveText:["Game save text","Текст сохранения","Oyun kayıt metni","游戏存档文本"],
@@ -1390,6 +1407,73 @@ $("tabSignup").onclick=()=>changeAuthMode("signup");
 $("authForm").addEventListener("submit",submitAuth);
 $("authLanguage").onchange=()=>{const code=$("authLanguage").value;if(LANGS.includes(code)){language=code;try{localStorage.setItem(LANG_KEY,code)}catch(e){}applyLanguage();}};
 $("logoutBtn").onclick=logoutAccount;
+
+// Device-local preferences, independent of game save. Add authorized audio paths when files are supplied.
+const officeAudioSources={music:null,click:null};
+const AUDIO_PREF_KEY="pixel-office-audio-v1";
+let audioPrefs={muted:false,musicEnabled:true,musicVolume:25,clickEnabled:true,clickVolume:15};
+try{
+ const saved=JSON.parse(localStorage.getItem(AUDIO_PREF_KEY)||"{}");
+ if(saved&&typeof saved==="object"){
+  for(const key of ["muted","musicEnabled","clickEnabled"])if(typeof saved[key]==="boolean")audioPrefs[key]=saved[key];
+  for(const key of ["musicVolume","clickVolume"])if(Number.isFinite(saved[key]))audioPrefs[key]=Math.round(Math.max(0,Math.min(100,saved[key])));
+ }
+}catch(e){}
+function makeOfficeAudio(src,loop){
+ if(!src||typeof Audio!=="function")return null;
+ try{const media=new Audio(src);media.loop=loop;media.preload="none";return media}catch(e){return null}
+}
+const officeMusic=makeOfficeAudio(officeAudioSources.music,true),officeClick=makeOfficeAudio(officeAudioSources.click,false);
+let soundUnlocked=false,lastButtonSound=-Infinity,musicFailed=false,clickFailed=false;
+function saveAudioPrefs(){try{localStorage.setItem(AUDIO_PREF_KEY,JSON.stringify(audioPrefs))}catch(e){}}
+function refreshAudioControls(){
+ $("audioMute").checked=audioPrefs.muted;
+ for(const type of ["music","click"]){
+  $(type+"Enabled").checked=audioPrefs[type+"Enabled"];
+  $(type+"Volume").value=audioPrefs[type+"Volume"];
+  $(type+"VolumeText").value=audioPrefs[type+"Volume"]+"%";
+ }
+ const missingMusic=!officeMusic||musicFailed,missingClick=!officeClick||clickFailed,note=$("audioAssetNote");
+ note.hidden=!missingMusic&&!missingClick;
+ const key=missingMusic&&missingClick?"audioPending":missingMusic?"audioMusicPending":"audioClickPending";
+ note.setAttribute("data-i18n",key);note.textContent=t(key);
+}
+function mayPlayOfficeAudio(){return !!account&&!adPaused&&!document.hidden&&soundUnlocked&&!audioPrefs.muted;}
+function syncOfficeAudio(){
+ if(officeMusic){
+  officeMusic.volume=audioPrefs.musicVolume/100;
+  if(mayPlayOfficeAudio()&&audioPrefs.musicEnabled&&audioPrefs.musicVolume>0&&!musicFailed){
+   if(officeMusic.paused)officeMusic.play().catch(()=>{});
+  }else officeMusic.pause();
+ }
+ if(officeClick){
+  officeClick.volume=audioPrefs.clickVolume/100;
+  if(!mayPlayOfficeAudio()||!audioPrefs.clickEnabled||!audioPrefs.clickVolume)officeClick.pause();
+ }
+}
+officeMusic?.addEventListener("error",()=>{musicFailed=true;refreshAudioControls()});
+officeClick?.addEventListener("error",()=>{clickFailed=true;refreshAudioControls()});
+function unlockOfficeAudio(event){if(event.isTrusted){soundUnlocked=true;syncOfficeAudio();}}
+document.addEventListener("click",unlockOfficeAudio,true);
+document.addEventListener("keydown",unlockOfficeAudio);
+document.addEventListener("click",event=>{
+ if(!event.isTrusted||!mayPlayOfficeAudio()||!officeClick||clickFailed||!audioPrefs.clickEnabled||!audioPrefs.clickVolume)return;
+ const btn=event.target instanceof Element?event.target.closest("button,[role=button]"):null;
+ if(!btn||btn.disabled||btn.getAttribute("aria-disabled")==="true"||btn.closest("[inert]"))return;
+ const now=performance.now();if(now-lastButtonSound<90)return;lastButtonSound=now;
+ try{officeClick.currentTime=0;officeClick.play().catch(()=>{})}catch(e){}
+},true);
+$("audioMute").addEventListener("change",()=>{audioPrefs.muted=$("audioMute").checked;saveAudioPrefs();syncOfficeAudio();});
+for(const type of ["music","click"]){
+ $(type+"Enabled").addEventListener("change",()=>{audioPrefs[type+"Enabled"]=$(type+"Enabled").checked;saveAudioPrefs();syncOfficeAudio();});
+ $(type+"Volume").addEventListener("input",()=>{audioPrefs[type+"Volume"]=Number($(type+"Volume").value);$(type+"VolumeText").value=audioPrefs[type+"Volume"]+"%";saveAudioPrefs();syncOfficeAudio();});
+}
+document.addEventListener("visibilitychange",syncOfficeAudio);
+window.addEventListener("pagehide",()=>{officeMusic?.pause();officeClick?.pause();});
+window.addEventListener("pageshow",syncOfficeAudio);
+new MutationObserver(syncOfficeAudio).observe($("app"),{attributes:true,attributeFilter:["hidden","inert"]});
+refreshAudioControls();
+
 buildCards();applyLanguage();renderBrand();renderPanel();updateUI();drawAll(0);
 $("bootError").hidden=true;$("liveStatus").textContent=t("running");document.documentElement.classList.add("game-ready");refreshAuthUI();requestAnimationFrame(frame);
 </script>
