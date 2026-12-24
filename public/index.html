@@ -238,6 +238,36 @@ html:not(.account-active) #app{display:none!important}
 @media(max-height:520px) and (min-width:651px){#accountScreen{place-items:start center;padding:10px}.account-cover,.account-panel{padding:16px}}
 
 .audio-settings{padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:6px;background:#142032;display:grid;gap:9px}.audio-settings h3{margin:0;color:var(--gold);font-size:14px}.audio-control{display:flex;align-items:center;justify-content:space-between;gap:8px}.audio-switch{display:flex;align-items:center;gap:8px;font-size:13px;min-height:24px;cursor:pointer}.audio-settings input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--cyan);flex-shrink:0}.audio-range{width:100%;margin:0;min-height:26px;accent-color:var(--gold)}.audio-settings output{font:12px var(--mono);color:var(--cyan)}.audio-settings p{margin:0;color:var(--muted);font-size:11px}
+
+/* Leaderboard: independent dialog, accessible on desktop and small phones. */
+#scoreBtn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#scoreBtn .score-trophy{font-size:17px;line-height:1}
+#leaderboardDialog{max-width:560px;padding:16px;width:calc(100% - 24px);box-sizing:border-box}
+.score-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.score-heading h2{margin:0}.score-heading .btn{min-height:36px;min-width:36px;padding:6px}
+.score-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.score-periods .btn{padding:8px 4px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+.score-periods .btn[aria-pressed="true"]{background:#655034;border-color:#e2b976;color:#fff1cc}
+#leaderboardDialog .score-note{font-size:11px;margin:8px 0;color:var(--muted);line-height:1.4}
+.score-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #4c6376;border-radius:6px;background:#162c3a;padding:8px 10px;margin:9px 0;color:var(--cyan);font-size:12px;font-weight:700}
+.score-summary .btn{min-height:34px;padding:5px 8px;flex-shrink:0}
+.score-table-wrap{border:1px solid var(--line);border-radius:6px;max-height:min(47vh,400px);overflow:auto;background:#142032}
+.score-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;text-align:left}
+.score-table th{position:sticky;top:0;background:#25354d;padding:8px 7px;color:#d1dced;font-size:11px;z-index:1}
+.score-table td{padding:9px 7px;border-top:1px solid #324158;vertical-align:middle;overflow-wrap:anywhere}
+.score-table th:first-child{width:16%;text-align:center}.score-table th:last-child{width:38%;text-align:right}
+.score-table td:first-child{text-align:center;color:var(--muted);font-family:var(--mono)}
+.score-table td:last-child{text-align:right;color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.score-table tbody tr:nth-child(odd){background:#1a2639}
+.score-table tr.score-mine{background:#284139!important}.score-table .rank-first td:first-child{color:#ffe098;font-weight:900}.score-table .rank-second td:first-child{color:#d1dae7;font-weight:800}.score-table .rank-third td:first-child{color:#e8a674;font-weight:800}
+.score-you{display:block;color:var(--cyan);font-size:10px;margin-top:2px}
+#scoreStatus{font-size:12px;color:var(--muted);min-height:16px;margin:7px 0}
+.score-pager{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:9px}
+.score-pager .btn{min-height:38px;padding:6px 10px}
+#scorePage{font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:760px){#scoreBtn{min-width:40px;padding:6px}#scoreBtnText{display:none}#leaderboardDialog{padding:12px}.score-table{font-size:12px}.score-table td{padding:8px 5px}.score-table th{padding:7px 5px}.score-table th:first-child{width:16%}.score-table th:last-child{width:39%}}
+@media(max-width:360px){#scoreBtn{min-width:32px;padding:4px}.top-actions #saveBtn{max-width:46px}.score-table{font-size:11px}.score-table td{padding:8px 4px}#leaderboardDialog{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -261,7 +291,7 @@ html:not(.account-active) #app{display:none!important}
 <div class="app" id="app" hidden inert>
 <header class="topbar">
   <div class="brand"><canvas class="brand-icon" id="brandIcon" width="32" height="32" aria-hidden="true"></canvas><h1>PIXEL OFFICE TYCOON <span class="hard-badge" data-i18n="hard">HARD MODE</span></h1></div>
-  <div class="top-actions"><span class="save-status" id="saveStatus" aria-live="polite" data-i18n="autosave">Autosave</span><button class="btn" id="saveBtn" data-i18n-title="saveTitle" data-i18n-aria="saveTitle" title="Save game"><span class="save-full" data-i18n="save">Save</span><span class="save-compact" data-i18n="saveShort">Save</span></button><button class="btn language-btn" id="languageBtn" data-i18n-aria="language" data-i18n-title="language" aria-label="Language" title="Language" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span id="languageCode">EN</span></button><button class="btn" id="rewardsBtn" data-i18n-aria="rewards" data-i18n-title="rewards" aria-label="Reward Center" title="Reward Center" aria-haspopup="dialog"><canvas class="reward-pixel" id="rewardMiniIcon" width="24" height="24" aria-hidden="true"></canvas><span id="rewardBtnText" data-i18n="rewards">Rewards</span><span class="boost-short" id="rewardBoostChip" hidden>2×</span></button><button class="btn" id="settingsBtn" data-i18n-aria="settings" data-i18n-title="settings" aria-label="Settings" title="Settings">⚙</button></div>
+  <div class="top-actions"><span class="save-status" id="saveStatus" aria-live="polite" data-i18n="autosave">Autosave</span><button class="btn" id="saveBtn" data-i18n-title="saveTitle" data-i18n-aria="saveTitle" title="Save game"><span class="save-full" data-i18n="save">Save</span><span class="save-compact" data-i18n="saveShort">Save</span></button><button class="btn language-btn" id="languageBtn" data-i18n-aria="language" data-i18n-title="language" aria-label="Language" title="Language" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span id="languageCode">EN</span></button><button class="btn" id="rewardsBtn" data-i18n-aria="rewards" data-i18n-title="rewards" aria-label="Reward Center" title="Reward Center" aria-haspopup="dialog"><canvas class="reward-pixel" id="rewardMiniIcon" width="24" height="24" aria-hidden="true"></canvas><span id="rewardBtnText" data-i18n="rewards">Rewards</span><span class="boost-short" id="rewardBoostChip" hidden>2×</span></button><button class="btn" id="scoreBtn" type="button" data-i18n-aria="scoreTitle" data-i18n-title="scoreTitle" aria-label="Leaderboard" title="Leaderboard" aria-haspopup="dialog"><span class="score-trophy" aria-hidden="true">🏆</span><span id="scoreBtnText" data-i18n="scoreTitle">Leaderboard</span></button><button class="btn" id="settingsBtn" data-i18n-aria="settings" data-i18n-title="settings" aria-label="Settings" title="Settings">⚙</button></div>
 </header>
 <section class="hud" data-i18n-aria="officeInfo" aria-label="Office information">
   <div class="hud-cell money"><span class="hud-label" data-i18n="money">Money</span><strong class="hud-val" id="money">$25</strong></div>
@@ -351,6 +381,21 @@ html:not(.account-active) #app{display:none!important}
 <div class="audio-control"><label class="audio-switch"><input id="clickEnabled" type="checkbox"><span data-i18n="audioEffects">Button sounds</span></label><output id="clickVolumeText" for="clickVolume">15%</output></div>
 <input class="audio-range" id="clickVolume" type="range" min="0" max="100" value="15" data-i18n-aria="audioEffectsVolume" aria-label="Button sound volume">
 <p id="audioAssetNote" data-i18n="audioPending">Audio files have not been added yet.</p></section><div id="accountInfo"><span data-i18n="accountUser">Username</span>: <strong id="accountName"></strong><p id="cloudInfo" aria-live="polite"></p><button class="btn" id="logoutBtn" data-i18n="accountLogout">Log out</button></div><p data-i18n="backupInfo">Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.</p><textarea id="backupText" data-i18n-aria="saveText" aria-label="Game save text" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button class="btn" id="copyBackup" data-i18n="copy">Copy</button><button class="btn green" id="loadBackup" data-i18n="load">Load</button><button class="btn" id="closeBackup" data-i18n="close">Close</button></div><button class="btn danger" id="resetBtn" data-i18n="resetGame">Reset game</button></dialog>
+<dialog id="leaderboardDialog" aria-labelledby="scoreHeading">
+  <div class="score-heading"><h2 id="scoreHeading" data-i18n="scoreTitle">Leaderboard</h2><button class="btn" type="button" id="closeScore" data-i18n-aria="close" aria-label="Close">✕</button></div>
+  <div class="score-periods" role="group" data-i18n-aria="scoreTitle" aria-label="Leaderboard">
+    <button class="btn" type="button" data-score-period="daily" aria-pressed="true" data-i18n="scoreDaily">Daily</button>
+    <button class="btn" type="button" data-score-period="weekly" aria-pressed="false" data-i18n="scoreWeekly">Weekly</button>
+    <button class="btn" type="button" data-score-period="monthly" aria-pressed="false" data-i18n="scoreMonthly">Monthly</button>
+  </div>
+  <p class="score-note" data-i18n="scoreNote">Net money earned, including saved rewards. Periods reset at 00:00 UTC; weeks start Monday.</p>
+  <div class="score-summary"><span id="scoreMine" aria-live="polite">—</span><button type="button" class="btn" id="refreshScore" data-i18n="scoreRefresh">Refresh</button></div>
+  <p id="scoreStatus" role="status" aria-live="polite"></p>
+  <div class="score-table-wrap" id="scoreScroll" tabindex="0" data-i18n-aria="scoreTitle" aria-label="Leaderboard">
+    <table class="score-table"><thead><tr><th scope="col" data-i18n="scoreRank">Rank</th><th scope="col" data-i18n="scorePlayer">Player</th><th scope="col" data-i18n="scoreEarned">Earned</th></tr></thead><tbody id="scoreRows"></tbody></table>
+  </div>
+  <div class="score-pager"><button type="button" class="btn" id="scorePrev" data-i18n-aria="scorePrevious" aria-label="Previous page" disabled>‹</button><span id="scorePage">—</span><button type="button" class="btn" id="scoreNext" data-i18n-aria="scoreNext" aria-label="Next page" disabled>›</button></div>
+</dialog>
 <dialog id="resetDialog"><h2 data-i18n="resetQuestion">Reset game?</h2><p data-i18n="resetInfo">Money, staff, rooms and all upgrades will be deleted. This cannot be undone.</p><div class="actions"><button class="btn" id="cancelReset" data-i18n="cancel" autofocus>Cancel</button><button class="btn reset-confirm" id="confirmReset" data-i18n="reset">Reset</button></div></dialog>
 <script>
 (function(){
@@ -454,6 +499,24 @@ const WORDS={
  audioPending:["Audio files have not been added yet.","Аудиофайлы ещё не добавлены.","Ses dosyaları henüz eklenmedi.","尚未添加音频文件。"],
  audioMusicPending:["Music file has not been added yet.","Музыка ещё не добавлена.","Müzik dosyası henüz eklenmedi.","尚未添加音乐文件。"],
  audioClickPending:["Button sound file has not been added yet.","Звуки кнопок ещё не добавлены.","Buton ses dosyası henüz eklenmedi.","尚未添加按钮音效文件。"],
+ scoreTitle:["Leaderboard","Таблица лидеров","Skor tablosu","排行榜"],
+ scoreDaily:["Daily","За день","Günlük","日榜"],
+ scoreWeekly:["Weekly","За неделю","Haftalık","周榜"],
+ scoreMonthly:["Monthly","За месяц","Aylık","月榜"],
+ scoreNote:["Net money earned, including saved rewards. Periods reset at 00:00 UTC; weeks start Monday.","Чистый заработок с учётом сохранённых наград. Периоды начинаются в 00:00 UTC; неделя — в понедельник.","Kaydedilen ödüller dahil net kazanç. Dönemler UTC 00.00'da yenilenir; hafta pazartesi başlar.","累计净收入（含已保存奖励）。UTC 00:00 重置；周榜从周一开始。"],
+ scoreRefresh:["Refresh","Обновить","Yenile","刷新"],
+ scoreRank:["Rank","Место","Sıra","排名"],
+ scorePlayer:["Player","Игрок","Oyuncu","玩家"],
+ scoreEarned:["Earned","Заработано","Kazanç","收入"],
+ scorePrevious:["Previous page","Предыдущая страница","Önceki sayfa","上一页"],
+ scoreNext:["Next page","Следующая страница","Sonraki sayfa","下一页"],
+ scorePage:["Page {0} / {1} · {2} players","Стр. {0} / {1} · игроков: {2}","Sayfa {0} / {1} · {2} oyuncu","第 {0} / {1} 页 · {2} 位玩家"],
+ scoreYourRank:["Your rank: #{0} · {1}","Ваше место: #{0} · {1}","Sıran: #{0} · {1}","你的排名：#{0} · {1}"],
+ scoreYou:["You","Вы","Sen","你"],
+ scoreLoading:["Loading rankings…","Загрузка рейтинга…","Sıralama yükleniyor…","正在载入排名…"],
+ scoreError:["Could not load rankings. Try refreshing.","Не удалось загрузить рейтинг. Обновите.","Sıralama yüklenemedi. Yenilemeyi dene.","排行榜载入失败，请刷新。"],
+ scoreEmpty:["No players on this page.","На этой странице нет игроков.","Bu sayfada oyuncu yok.","本页暂无玩家。"],
+ scoreUpdated:["Updated {0} UTC","Обновлено {0} UTC","Son güncelleme {0} UTC","更新于 {0} UTC"],
  settingsSave:["Settings & saves","Настройки и сохранения","Ayarlar ve kayıt","设置与存档"],
  backupInfo:["Hard mode: operating costs are deducted. Offline earnings are 30%, capped at 4 hours. Saves are separate from normal mode. Copy or load the save text to transfer your progress.","Сложный режим: учитываются расходы. Офлайн-доход составляет 30% за максимум 4 часа. Сохранения отделены от обычного режима. Скопируйте или загрузите текст сохранения, чтобы перенести прогресс.","Zor mod: işletme giderleri düşülür; çevrimdışı kazanç %30 ve en fazla 4 saattir. Kayıtlar normal moddan ayrıdır. İlerlemeni taşımak için kayıt metnini kopyala veya yükle.","困难模式：扣除运营成本。离线收益为正常收益的 30%，最多计入 4 小时。存档与普通模式独立。复制或载入存档文本即可转移进度。"],
  saveText:["Game save text","Текст сохранения","Oyun kayıt metni","游戏存档文本"],
@@ -629,6 +692,7 @@ function unlockRequirement(i){return i>0?t("requirement",ROOM_NAMES[i-1].name,UN
 function startingIncome(i){return roomIncome(i,{unlocked:true,level:1,employees:1,computer:0,desk:0,decor:0})}
 function earnedAmount(s,seconds,multiplier=1,boostSeconds=0){const gain=totalIncome(s)*(Math.max(0,seconds)*multiplier+clamp(boostSeconds,0,Math.max(0,seconds)));s.money=Math.min(1e15,s.money+gain);s.earned=Math.min(1e15,s.earned+gain);s.elapsed=Math.min(1e10,s.elapsed+seconds);return gain}
 const AUTOSAVE_MS=5*60*1000;
+let scoreRebaseVersion=0,scoreSavedRebaseVersion=0;
 let storageOK=false,offlineGain=0,offlineSeconds=0,account=null,savingPromise=null,saveError=null,nextAutoAt=Infinity,lastServerSave=0;
 let state=freshState(),selected=state.selected,lastTick=Date.now(),lastAuto=Date.now();
 let backgroundMode=!!document.hidden,backgroundCredited=0;
@@ -669,13 +733,13 @@ async function saveGame(manual=false,force=false,keepalive=false){
  if(!account||(!manual&&!force))return false;
  if(account.stale){if(manual)toast(t(errorWords[saveError]||"accountSession"),true);return false}
  while(savingPromise){const pending=savingPromise;if(!manual)return pending;await pending;if(!account||account.stale)return false;}
- const current=account,snapshot=snapshotState();
+ const current=account,snapshot=snapshotState(),rebaseVersion=scoreRebaseVersion;
  nextAutoAt=Date.now()+AUTOSAVE_MS;
  const pending=(async()=>{
   try{
-   const data=await apiCall("save",{session:current.session,revision:current.revision,progress:snapshot},keepalive);
+   const data=await apiCall("save",{session:current.session,revision:current.revision,progress:snapshot,scoreMode:rebaseVersion===scoreSavedRebaseVersion?"normal":"rebase"},keepalive);
    if(account!==current)return false;
-   current.revision=data.revision;lastServerSave=data.savedAt;state.savedAt=data.savedAt;
+   current.revision=data.revision;scoreSavedRebaseVersion=Math.max(scoreSavedRebaseVersion,rebaseVersion);lastServerSave=data.savedAt;state.savedAt=data.savedAt;
    storageOK=true;saveError=null;lastAuto=Date.now();nextAutoAt=lastAuto+AUTOSAVE_MS;
    if(manual)toast(t("saved"));
    return true;
@@ -718,7 +782,7 @@ function enterAccount(data){
    }
   }catch(e){}
  }
- account={name:data.name,session:data.session,revision:data.revision,stale:false};state=restored;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();nextAutoAt=lastAuto+AUTOSAVE_MS;lastServerSave=data.savedAt||0;
+ scoreRebaseVersion=scoreSavedRebaseVersion=0;account={name:data.name,session:data.session,revision:data.revision,stale:false};state=restored;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();nextAutoAt=lastAuto+AUTOSAVE_MS;lastServerSave=data.savedAt||0;
  storageOK=!!lastServerSave;saveError=null;backgroundMode=!!document.hidden;backgroundCredited=0;
  adPaused=false;rewardRequest=null;rewardNote="rewardReady";rewardNoteArgs=[];$("rewardConfirm").hidden=true;
  $("accountScreen").hidden=true;$("app").hidden=false;$("app").inert=false;document.documentElement.classList.add("account-active");
@@ -1363,7 +1427,7 @@ function importBackup(raw){
  let imported;try{imported=normalize(JSON.parse(raw));}catch(e){return false;}
  if(!imported)return false;
  const seconds=clamp((Date.now()-imported.savedAt)/1000,0,OFFLINE_LIMIT);
- earnedAmount(imported,seconds,OFFLINE_EFFICIENCY);state=imported;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;
+ earnedAmount(imported,seconds,OFFLINE_EFFICIENCY);scoreRebaseVersion++;state=imported;selected=state.selected;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;
  showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);void saveGame(true,true);return true;
 }
 $("languageBtn").onclick=()=>openDialog("languageDialog");
@@ -1379,17 +1443,21 @@ $("copyBackup").onclick=()=>{
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(field.value).then(()=>toast(t("backupCopied"))).catch(()=>toast(t("copySelected")));
  else toast(t("copySelected"));
 };
-$("loadBackup").onclick=()=>{
+$("loadBackup").onclick=async()=>{
  const raw=$("backupText").value;
  let parsed;try{parsed=normalize(JSON.parse(raw))}catch(e){}
  if(!parsed){toast(t("invalidBackup"),true);return;}
  if(!window.confirm(t("replaceConfirm")))return;
- if(importBackup(raw)){closeDialog("backupDialog");toast(t("backupLoaded"));}
+ const owner=account;$("loadBackup").disabled=true;
+ try{await saveGame(true,true);if(account!==owner||!owner)return;
+ if(importBackup(raw)){closeDialog("backupDialog");toast(t("backupLoaded"));}}finally{$("loadBackup").disabled=false;}
 };
 $("resetBtn").onclick=()=>{closeDialog("backupDialog");openDialog("resetDialog");};
 $("cancelReset").onclick=()=>closeDialog("resetDialog");
-$("confirmReset").onclick=()=>{
- closeDialog("resetDialog");state=freshState();selected=0;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);void saveGame(true,true);toast(t("newOffice"));
+$("confirmReset").onclick=async()=>{
+ const owner=account;$("confirmReset").disabled=true;
+ try{await saveGame(true,true);if(account!==owner||!owner)return;
+ closeDialog("resetDialog");scoreRebaseVersion++;state=freshState();selected=0;lastTick=Date.now();lastAuto=Date.now();backgroundMode=!!document.hidden;backgroundCredited=0;showView("rooms",false);renderPanel();updateUI();drawAll(performance.now()/1000);void saveGame(true,true);toast(t("newOffice"));}finally{$("confirmReset").disabled=false;}
 };
 window.addEventListener("pagehide",()=>{if(account&&!adPaused&&!savingPromise)void saveGame(false,true,true);});
 window.addEventListener("pageshow",()=>{if(account){settleTime();updateUI();drawAll(performance.now()/1000);}});
@@ -1407,6 +1475,63 @@ $("tabSignup").onclick=()=>changeAuthMode("signup");
 $("authForm").addEventListener("submit",submitAuth);
 $("authLanguage").onchange=()=>{const code=$("authLanguage").value;if(LANGS.includes(code)){language=code;try{localStorage.setItem(LANG_KEY,code)}catch(e){}applyLanguage();}};
 $("logoutBtn").onclick=logoutAccount;
+
+// Shared, authenticated leaderboard. The server owns the period and rank.
+let leaderboardPeriod="daily",leaderboardPage=0,leaderboardTotal=0,leaderboardRequest=0;
+const scoreDialog=$("leaderboardDialog"),scoreButtons=[...scoreDialog.querySelectorAll("[data-score-period]")];
+function updateScorePager(busy=false){
+ const pages=Math.max(1,Math.ceil(leaderboardTotal/25));
+ $("scorePage").textContent=t("scorePage",leaderboardPage+1,pages,leaderboardTotal.toLocaleString());
+ $("scorePrev").disabled=busy||leaderboardPage===0;
+ $("scoreNext").disabled=busy||leaderboardPage+1>=pages;
+ $("refreshScore").disabled=busy;
+}
+function renderScores(board){
+ const list=$("scoreRows");list.replaceChildren();
+ for(const entry of board.rows){
+  const row=document.createElement("tr");
+  if(entry.mine)row.classList.add("score-mine");
+  if(entry.rank===1)row.classList.add("rank-first");else if(entry.rank===2)row.classList.add("rank-second");else if(entry.rank===3)row.classList.add("rank-third");
+  const rank=document.createElement("td"),name=document.createElement("td"),amount=document.createElement("td");
+  rank.textContent="#"+entry.rank;name.textContent=entry.name;amount.textContent=moneyFmt(entry.earned);
+  if(entry.mine){const you=document.createElement("span");you.className="score-you";you.textContent=t("scoreYou");name.append(you);}
+  row.append(rank,name,amount);list.append(row);
+ }
+ leaderboardTotal=board.total;leaderboardPage=board.page;
+ $("scoreMine").textContent=board.me?t("scoreYourRank",board.me.rank,moneyFmt(board.me.earned)):"—";
+ const date=new Date(board.updatedAt);
+ $("scoreStatus").textContent=board.rows.length?t("scoreUpdated",date.toISOString().slice(11,16)):t("scoreEmpty");
+ $("scoreScroll").scrollTop=0;
+ updateScorePager();
+}
+async function loadLeaderboard(period=leaderboardPeriod,page=0,saveFirst=false){
+ if(!account)return;
+ const owner=account,request=++leaderboardRequest;
+ leaderboardPeriod=period;leaderboardPage=page;
+ scoreButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.scorePeriod===period)));
+ $("scoreStatus").textContent=t("scoreLoading");$("scoreRows").replaceChildren();$("scoreMine").textContent="—";
+ updateScorePager(true);
+ try{
+  if(saveFirst&&Date.now()-lastServerSave>30000)await saveGame(false,true);
+  if(request!==leaderboardRequest||account!==owner)return;
+  const result=await apiCall("leaderboard",{session:owner.session,period,page});
+  if(request!==leaderboardRequest||account!==owner)return;
+  if(page>0&&page>=Math.max(1,Math.ceil(result.total/25))){void loadLeaderboard(period,Math.max(0,Math.ceil(result.total/25)-1));return;}
+  renderScores(result);
+ }catch(e){
+  if(request!==leaderboardRequest||account!==owner)return;
+  $("scoreStatus").textContent=t(e.code==="session"?"accountSession":"scoreError");updateScorePager();
+ }
+}
+$("scoreBtn").onclick=()=>{openDialog("leaderboardDialog");void loadLeaderboard("daily",0,true);};
+$("closeScore").onclick=()=>{leaderboardRequest++;closeDialog("leaderboardDialog");};
+scoreDialog.addEventListener("close",()=>{leaderboardRequest++;});
+scoreDialog.addEventListener("cancel",()=>{leaderboardRequest++;});
+scoreButtons.forEach(button=>button.onclick=()=>{void loadLeaderboard(button.dataset.scorePeriod,0);});
+$("refreshScore").onclick=()=>{void loadLeaderboard(leaderboardPeriod,leaderboardPage,true);};
+$("scorePrev").onclick=()=>{if(leaderboardPage>0)void loadLeaderboard(leaderboardPeriod,leaderboardPage-1);};
+$("scoreNext").onclick=()=>{if((leaderboardPage+1)*25<leaderboardTotal)void loadLeaderboard(leaderboardPeriod,leaderboardPage+1);};
+
 
 // Device-local preferences, independent of game save. Add authorized audio paths when files are supplied.
 const officeAudioSources={music:"./audio/music.mp3",click:"./audio/click.mp3"};
