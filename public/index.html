@@ -1409,7 +1409,7 @@ $("authLanguage").onchange=()=>{const code=$("authLanguage").value;if(LANGS.incl
 $("logoutBtn").onclick=logoutAccount;
 
 // Device-local preferences, independent of game save. Add authorized audio paths when files are supplied.
-const officeAudioSources={music:null,click:null};
+const officeAudioSources={music:"./audio/music.mp3",click:"./audio/click.mp3"};
 const AUDIO_PREF_KEY="pixel-office-audio-v1";
 let audioPrefs={muted:false,musicEnabled:true,musicVolume:25,clickEnabled:true,clickVolume:15};
 try{
